@@ -8,7 +8,7 @@
     {
       "name": "gpt-image",
       "source": "./",
-      "description": "OpenAI GPT Image 2/2.5/2.6 skill — Image 2.6 Flare by default, on-demand prompt references, and a packaged CLI for generation and editing.",
+      "description": "Browse style references, generate images with GPT Image or OpenRouter, edit with GPT Image and animate sprite sheets locally.",
       "homepage": "https://github.com/wuyoscar/gpt_image_2_skill",
       "keywords": [
         "gpt-image-2",

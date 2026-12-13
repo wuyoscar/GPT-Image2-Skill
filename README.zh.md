@@ -1,5 +1,5 @@
 <h1 align="center">GPT Image · Prompt gallery + skills + CLI</h1>
-<p align="center"><em>收集 GPT Image 2、2.5 与 2.6 的提示词和参考图，附两个 Agent Skill 和 CLI。</em></p>
+<p align="center"><em>挑一个风格，告诉 Agent 想画什么。一个 CLI 支持 GPT Image 和五款 OpenRouter 生图模型。</em></p>
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.zh.md"><strong>中文</strong></a>
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="#overview">简介</a> · <a href="#creative-workflows">动图与网页</a> · <a href="#image-26-samples">2.6 样张</a> · <a href="#sunburst-samples">2.5 样张</a> · <a href="#image-example">图片示例</a> · <a href="#quickstart">快速开始</a> · <a href="#install">安装</a> · <a href="#cli-reference">CLI 参数</a> · <a href="#guides">参考与阅读</a> · <a href="#gallery-index">图库</a> · <a href="#community">参与贡献</a>
+  <a href="#overview">简介</a> · <a href="#december-samples">本月精选</a> · <a href="#style-examples">借用风格</a> · <a href="#model-selection">模型选择</a> · <a href="#creative-workflows">动图与网页</a> · <a href="#image-26-samples">2.6 样张</a> · <a href="#sunburst-samples">2.5 样张</a> · <a href="#image-example">图片示例</a> · <a href="#quickstart">快速开始</a> · <a href="#install">安装</a> · <a href="#cli-reference">CLI 参数</a> · <a href="#guides">参考与阅读</a> · <a href="#gallery-index">图库</a> · <a href="#community">参与贡献</a>
 </p>
 
 <a id="overview"></a>
@@ -32,7 +32,7 @@
   </tr>
   <tr>
     <td>图库规模</td>
-    <td><strong>171 个编号条目</strong>，分为 31 类；下方展示精选图片</td>
+    <td><strong>191 个编号条目</strong>，分为 31 类；下方展示精选图片</td>
   </tr>
   <tr>
     <td>支持形态</td>
@@ -40,7 +40,7 @@
   </tr>
   <tr>
     <td>最后更新</td>
-    <td><strong>2026-11-09</strong></td>
+    <td><strong>2026-12-13</strong></td>
   </tr>
   <tr>
     <td>文档</td>
@@ -48,11 +48,279 @@
   </tr>
 </table>
 
-挑一张喜欢的图，打开提示词，换上自己的参考图就能试。`gpt-image` 负责生图和改图，`get-prompt-from-image` 负责从图片提取提示词。CLI 和生图 Skill 默认使用 GPT Image 2.6 Flare；Image 2 的图库，以及 2.5 的[阅读资料](#image-25-reading)和任务指南也都保留。
+用 `gpt-image` 生图、改图，或把参考图交给 `get-prompt-from-image` 提取提示词。模型可以点名，也可以省略。Agent 会从[提示词图库](skills/gpt-image/references/gallery.md)里找合适的例子，把画法用到你的主题上。
 
-使用 CLI 时，先把相关 PDF 页面导出为 PNG、WebP 或 JPG，再通过 `-i` 附加。参见[支持的参考图片格式](https://developers.openai.com/api/reference/python/resources/images/methods/edit)。提示词里的必需文字和编辑约束仍要说清楚。
+> 用 Seedream 5.5 画一张墨尔本电车旅行海报，像上世纪五十年代的丝网印刷品。标题只写「MELBOURNE」。
 
-做 PPT 时，可以试试矢量风格的信息图、图标和页面排版。静态图可保存为 PNG、JPEG 或 WebP（[API 格式说明](https://developers.openai.com/api/docs/guides/image-generation#output-format)）；需要可编辑的 SVG 或 PowerPoint 形状时，再单独制作对应文件。
+<a id="december-samples"></a>
+
+## 十二月精选 · 12 个可以直接试的提示词
+
+我们把 X 上的创意改写成可换主题的提示词，逐张生成、检查。前十张通过 OpenRouter 生成，最后两张直连 OpenAI。点击图片可看 PNG 原图。[查看实测记录和全部 18 个新案例](docs/december-samples.md)。
+
+### 海报 · 轮廓与字形
+
+<table>
+  <tr>
+    <td width="25%" align="center" valign="top">
+      <a href="docs/typography-posters/tram-print.png"><img src="docs/assets/previews/tram-print.webp" width="100%" alt="三色墨尔本"/></a><br/>
+      <sub><strong>A · 三色墨尔本</strong><br/>Seedream 5.5<br/><code>"832x1110"</code> · <code>"1K"</code><br/>作者：@Ziha_ai · 来源：<a href="https://x.com/Ziha_ai/status/2131729953397834055">X</a></sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <a href="docs/typography-posters/kyoto-orbit.png"><img src="docs/assets/previews/kyoto-orbit.webp" width="100%" alt="纸雕京都"/></a><br/>
+      <sub><strong>B · 纸雕京都</strong><br/>MiniMax H3 Image<br/><code>"880x1184"</code> · <code>"1K"</code><br/>作者：@Goodmanprotocol · 来源：<a href="https://x.com/Goodmanprotocol/status/2131413068647469110">X</a></sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <a href="docs/typography-posters/light-well.png"><img src="docs/assets/previews/light-well.webp" width="100%" alt="光字建筑"/></a><br/>
+      <sub><strong>C · 光字建筑</strong><br/>Qwen Image 3 Pro<br/><code>"768x1024"</code> · <code>"1K"</code><br/>作者：@MrLarus · 来源：<a href="https://x.com/MrLarus/status/2125258054933651679">X</a></sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <a href="docs/typography-posters/swell-type.png"><img src="docs/assets/previews/swell-type.webp" width="100%" alt="冲出字面的浪"/></a><br/>
+      <sub><strong>D · 冲出字面的浪</strong><br/>Qwen Image 3 Pro<br/><code>"768x1024"</code> · <code>"1K"</code><br/>作者：@MrLarus · 来源：<a href="https://x.com/MrLarus/status/2131416027078787218">X</a></sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>完整提示词与命令 · 174 / 175 / 176 / 177</strong></summary>
+
+把想试的提示词赋给变量 `PROMPT`。执行对应命令会产生 API 费用。
+
+**A · 三色墨尔本** · [No. 174](skills/gpt-image/references/gallery-typography-and-posters.md#no-174--melbourne-in-three-inks)
+
+```text
+Design a vertical 3:4 mid-century modernist travel poster. A large vintage Melbourne tram in three-quarter front view sweeps around a curve below the clock tower and green dome of Flinders Street Station. Make the station the largest shape. A loose single wandering black pen line draws its arches, continues as the trolley wire and descends to outline the tram. Use only three broad flat fields of color on ivory paper: rich eucalyptus green, apricot orange, and a muted yellow sun. Let the pigment shapes drift deliberately past the delicate architectural contours, leaving generous white gaps inside the line drawing. Two tiny dark pedestrians for scale. Cropped asymmetrical composition, elegant lithographic grain, a feeling of lightness. One perfectly readable word at the bottom in widely spaced black modernist capitals: "MELBOURNE". Absolutely no other letters, numbers, signage or logos. Full-bleed print, no border or mockup.
+```
+
+```bash
+gpt-image --model bytedance-seed/seedream-5-5 --size 1k --aspect-ratio 3:4 --format png -p "$PROMPT" -f tram-print.png
+```
+
+**B · 纸雕京都** · [No. 175](skills/gpt-image/references/gallery-typography-and-posters.md#no-175--kyoto-in-cut-paper)
+
+```text
+Create a portrait 3:4 collectible travel print for Kyoto. The only text is "KYOTO", large, elegant black serif capitals at the top, with generous margins. Below it floats a perfectly round miniature world built by hand from layers of cut washi paper. Wrap one vermilion shrine gate, a mossy stone stair, a five-storey wooden pagoda, a narrow turquoise canal and a tiny red bridge around the curvature of the sphere. A single seated adult traveler in a mustard raincoat rests at the north pole with a camera in her lap, legs dangling down the near side. Keep her small enough to see the winding path. Two maple leaves spiral just outside the silhouette. Photograph the actual paper model under soft daylight on pale warm rice paper. Thin cast shadows between the paper layers, muted pine and vermilion with touches of brass. Keep the whole sphere visible, no surrounding collage, no other lettering, no watermark.
+```
+
+```bash
+gpt-image --model minimax/minimax-h3-image --size 1k --aspect-ratio 3:4 --format png -p "$PROMPT" -f kyoto-orbit.png
+```
+
+**C · 光字建筑** · [No. 176](skills/gpt-image/references/gallery-typography-and-posters.md#no-176--a-building-shaped-like-光)
+
+```text
+竖版 3:4 的当代建筑展海报，画面本身就是一张完整平面设计。画面正中央，一个极大的中文黑体汉字“光”由厚重的朱红色清水混凝土构成，如同一座真实建筑。六笔清晰准确，字形正面可读，笔画侧面可见建筑厚度，笔画之间露出象牙白天空。午后的阳光从右上方穿过字的负形，在淡米色广场上投下很长的斜向红褐色阴影。一个穿黑色大衣的微小成年参观者在右下角行走，衬托尺度。左上角排一行小而清晰的英文衬线字“LIGHT WELL”，下方小字“08 — 26”。画面只允许出现这三组文字。意大利建筑摄影的硬光、精细的印刷网点、克制留白。不要重复标题，不要水印，不要文字框，不要海报样机。
+```
+
+```bash
+gpt-image --model qwen/qwen-image-3-pro --size 1k --aspect-ratio 3:4 --format png -p "$PROMPT" -f light-well.png
+```
+
+**D · 冲出字面的浪** · [No. 177](skills/gpt-image/references/gallery-typography-and-posters.md#no-177--surf-through-the-letters)
+
+```text
+Portrait 3:4 experimental surf festival print on warm uncoated ivory stock. The ONLY word is "SURF", spelled S U R F in four huge extra-condensed heavy uppercase sans serif letters in one straight horizontal line. Stretch those four tall letters to occupy almost the entire page. Cut a single continuous ocean photograph into the letters so there is one level horizon across all four, saturated ultramarine water at the base and a pale aqua sky at the top. A breaking wave rises inside the U, throwing a single arcing crest of detailed white spray over the front of the R and across the negative space toward the F. In the spray, one tiny adult surfer in a black wetsuit on a bright vermilion board travels to the right. The surfboard projects out beyond the type mask. Preserve the four readable silhouettes, ragged halftone speckle in the ocean, tactile screen print on paper. No small text, no second title, no margins filled with ornaments, no advertising mockup.
+```
+
+```bash
+gpt-image --model qwen/qwen-image-3-pro --size 1k --aspect-ratio 3:4 --format png -p "$PROMPT" -f swell-type.png
+```
+
+</details>
+
+### 插画与微缩摄影
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/illustration/kettle-rain.png"><img src="docs/assets/previews/kettle-rain.webp" width="100%" alt="给罗勒浇雨的水壶"/></a><br/>
+      <sub><strong>A · 给罗勒浇雨的水壶</strong><br/>FLUX 3.1 Image<br/><code>"1154x866"</code> · <code>"high"</code><br/>作者：@tisch_eins · 来源：<a href="https://x.com/tisch_eins/status/2126571812683178090">X</a></sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/illustration/stitch-whales.png"><img src="docs/assets/previews/stitch-whales.webp" width="100%" alt="靛蓝布贴鲸鱼"/></a><br/>
+      <sub><strong>B · 靛蓝布贴鲸鱼</strong><br/>Seedream 5.5<br/><code>"1110x832"</code> · <code>"1K"</code><br/>作者：@Ziha_ai · 来源：<a href="https://x.com/Ziha_ai/status/2128804061277474959">X</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/photography/field-notes.png"><img src="docs/assets/previews/field-notes.webp" width="100%" alt="纸上的植物学家"/></a><br/>
+      <sub><strong>C · 纸上的植物学家</strong><br/>FLUX 3.1 Image<br/><code>"1154x866"</code> · <code>"high"</code><br/>作者：@Gdgtify · 来源：<a href="https://x.com/Gdgtify/status/2112915560837292047">X</a></sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/photography/dew-lane.png"><img src="docs/assets/previews/dew-lane.webp" width="100%" alt="露珠里的街区"/></a><br/>
+      <sub><strong>D · 露珠里的街区</strong><br/>MiniMax H3 Image<br/><code>"1184x880"</code> · <code>"1K"</code><br/>作者：@RockGrokAI · 来源：<a href="https://x.com/RockGrokAI/status/2131103404835451378">X</a></sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>完整提示词与命令 · 180 / 181 / 186 / 187</strong></summary>
+
+把想试的提示词赋给变量 `PROMPT`。执行对应命令会产生 API 费用。
+
+**A · 给罗勒浇雨的水壶** · [No. 180](skills/gpt-image/references/gallery-illustration.md#no-180--a-kettle-waters-the-basil)
+
+```text
+One horizontal gouache illustration for a wordless picture book, painted on warm textured paper. A squat tomato-red enamel kettle at the left sits on a powder-blue saucer. Its curved ivory spout points right. A single curling ribbon of pale steam flows from its tip into one small pearly cloud hanging directly over a pot of sweet basil on the right. Seven separate indigo raindrops fall only from that cloud onto the leaves. One heavy drop clings to the tip of a leaf. Make the cause and effect readable across the whole image in a single glance. A pale ochre tabletop fills the lower quarter, a flat dusty turquoise wall behind, angled morning shadow. Matte opaque gouache, irregular brush shapes, speckled dry ink, ultramarine shadows, soft cream highlights. Show both objects in full. Nothing else on the table. No faces, text, numbers, panel borders or gradients.
+```
+
+```bash
+gpt-image --model black-forest-labs/flux-3-1-image --size 1k --aspect-ratio 4:3 --quality high --format png -p "$PROMPT" -f kettle-rain.png
+```
+
+**B · 靛蓝布贴鲸鱼** · [No. 181](skills/gpt-image/references/gallery-illustration.md#no-181--whales-in-indigo-cloth)
+
+```text
+A horizontal macro photograph of a quiet handmade textile illustration, edge to edge natural oatmeal linen. Two humpback whales swimming in the same direction: a giant mother in faded indigo cotton, an almost weightless little calf in dusty blue directly below her long flipper. Crop the mother close on the left and leave generous open linen ahead of the pair on the right. Render their silhouettes entirely in hand-cut fabric appliqué, slightly frayed edges, two-tone bellies, long ivories of running stitches tracing the parallel throat grooves. One visible row of thick cream blanket stitches anchors each shape. A few scattered white French knots form a trail of bubbles. A single strand of dark thread loops away from the mother's tail. Oblique soft window light reveals stray fibers and the relief of real stitches. Muted three-color palette, tactile and spare, no hoop, no tools, no writing, no illustration printed onto the cloth.
+```
+
+```bash
+gpt-image --model bytedance-seed/seedream-5-5 --size 1k --aspect-ratio 4:3 --format png -p "$PROMPT" -f stitch-whales.png
+```
+
+**C · 纸上的植物学家** · [No. 186](skills/gpt-image/references/gallery-photography.md#no-186--a-botanist-on-the-page)
+
+```text
+An imagined naturalist's workbench photographed as a physical miniature, landscape 4:3. At a forty-five degree angle we look down on a full-size open field notebook with yellowed pages. On the left page is a single gorgeous detailed botanical drawing of the unfurling spiral tip of a fern in green ink with delicate cross-hatching. On the right page stands a tiny adult field botanist in a khaki jacket, only as tall as the page is wide divided by four. Seen from the back, she has set up a tiny folding wooden stool and miniature easel, carefully drawing an actual curled green fern shoot taller than herself growing directly from the gutter of the notebook. A full-size chipped red pencil lies diagonally along the near edge. The wooden desk and brass magnifier are softly out of focus. Amber sidelight, fibers, tiny shadows firmly on the paper, subtle film grain, precise visible scale contrast. An intimate work of miniature craftsmanship photographed close up. No type, no visible words, no borders or grids.
+```
+
+```bash
+gpt-image --model black-forest-labs/flux-3-1-image --size 1k --aspect-ratio 4:3 --quality high --format png -p "$PROMPT" -f field-notes.png
+```
+
+**D · 露珠里的街区** · [No. 187](skills/gpt-image/references/gallery-photography.md#no-187--a-village-in-a-dewdrop)
+
+```text
+One landscape 4:3 macro photograph, an entire quiet street built at model railway scale in the curve of a garden leaf. High oblique view. Five tiny gabled cottages with alternating faded red and slate roofs sit on opposite sides of a slender S-shaped lane. A little sunflower-yellow mail van pauses beside one bright red postbox. One enormous perfectly spherical dew drop sits on the lawn, nearly the size of a cottage. A smaller glinting droplet on a spruce branch. Hide an inverted refracted image of a roof in the large drop. Thick velvety model grass, visible leaf veins near the edge, tiny fences and warm lit windows, no full-size people. Golden early morning sunlight rakes from one side, long narrow shadows. Focus across the central houses, van and dewdrop, creamy bokeh ahead and beyond. Strong coherent scale, tangible handcrafted materials, moss greens and warm cream, no labels, no text.
+```
+
+```bash
+gpt-image --model minimax/minimax-h3-image --size 1k --aspect-ratio 4:3 --format png -p "$PROMPT" -f dew-lane.png
+```
+
+</details>
+
+### 分镜 · 同一个主体的连续变化
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/brand-systems-identity/berry-board.png"><img src="docs/assets/previews/berry-board.webp" width="100%" alt="樱桃罐九格分镜"/></a><br/>
+      <sub><strong>A · 樱桃罐九格分镜</strong><br/>Qwen Image 3 Pro<br/><code>"1024x1024"</code> · <code>"1K"</code><br/>作者：@firatbilal · 来源：<a href="https://x.com/firatbilal/status/2130675406177026164">X</a></sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/scientific-educational/denoise-comic.png"><img src="docs/assets/previews/denoise-comic.webp" width="100%" alt="从噪声到红狐"/></a><br/>
+      <sub><strong>B · 从噪声到红狐</strong><br/>Qwen Image 3 Pro<br/><code>"1024x1024"</code> · <code>"1K"</code><br/>作者：@mathisonian · 来源：<a href="https://x.com/mathisonian/status/2130774869646442688">X</a></sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>完整提示词与命令 · 188 / 191</strong></summary>
+
+把想试的提示词赋给变量 `PROMPT`。执行对应命令会产生 API 费用。
+
+**A · 樱桃罐九格分镜** · [No. 188](skills/gpt-image/references/gallery-brand-systems-and-identity.md#no-188--nine-shots-of-one-cherry-can)
+
+```text
+A square three-by-three art director's contact sheet for a single fictional sparkling cherry drink. Nine equal square photo panels, perfectly aligned, separated by hairline cream gutters. The hero is always the same short cylindrical pale pink beverage can, silver pull tab, one oversized dark cherry-red circle printed dead center with two small white dots in it, no lettering anywhere. Repeat the identical circle mark and can proportions. First row: front view on powder pink, extreme macro of the red dot with condensation, overhead view of the silver lid beside a pair of real cherries. Middle row: can balanced diagonally on one clear ice cube, straight-on can against dark crimson with a dramatic hard shadow, tight crop of pink aluminum against a curling red ribbon. Bottom row: three cans in a diagonal line on cream, whole can surrounded by dark cherries, single small can centered in a large pink field. Punchy editorial flash, deep red and blush, geometrically simple compositions, real metal and ice, coherent brand art direction across all nine. No titles, no numbers, no type, no hands, no extra borders.
+```
+
+```bash
+gpt-image --model qwen/qwen-image-3-pro --size 1k --aspect-ratio 1:1 --format png -p "$PROMPT" -f berry-board.png
+```
+
+**B · 从噪声到红狐** · [No. 191](skills/gpt-image/references/gallery-scientific-and-educational.md#no-191--a-fox-emerges-from-noise)
+
+```text
+A square teaching comic explaining the sampling stage of a text-conditioned diffusion model. Exactly four equal panels in a clean 2 by 2 grid separated by warm white gutters. Each panel has a small uppercase black hand-lettered caption strip at the top and a square picture below. Read left to right, then top to bottom. Panel one caption "1  START WITH NOISE" above a square filled entirely with dense random blue, coral and white speckles. No subject yet. Panel two caption "2  GUIDE WITH TEXT" above a speckled square with a faint reddish patch. A small white speech balloon inside this second panel says "A RED FOX". Panel three caption "3  DENOISE IN STEPS" above a clearly recognizable but still grainy red fox sitting in profile facing right against a midnight blue field. Panel four caption "4  FINAL IMAGE" above the same seated red fox in the same position and size, its large white-tipped tail curled around its feet, now crisply inked on a flat blue background. Friendly instructional zine, bold simple outlines and limited vermilion and indigo, no additional labels or decoration, no arrows. Make each of the five quoted text strings clean and exact.
+```
+
+```bash
+gpt-image --model qwen/qwen-image-3-pro --size 1k --aspect-ratio 1:1 --format png -p "$PROMPT" -f denoise-comic.png
+```
+
+</details>
+
+### 两部虚构电影的蓝色海报 · GPT Image 2.6 Flare
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/typography-posters/sea-door.png"><img src="docs/assets/previews/sea-door.webp" width="100%" alt="潮汐来信"/></a><br/>
+      <sub><strong>A · 潮汐来信</strong><br/>GPT Image 2.6 Flare<br/><code>"1024x1536"</code> · <code>"medium"</code><br/>作者：@MrLarus · 来源：<a href="https://x.com/MrLarus/status/2131044842960777413">X</a></sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/typography-posters/blue-herbarium.png"><img src="docs/assets/previews/blue-herbarium.webp" width="100%" alt="风的底片"/></a><br/>
+      <sub><strong>B · 风的底片</strong><br/>GPT Image 2.6 Flare<br/><code>"1024x1536"</code> · <code>"medium"</code><br/>作者：@MrLarus · 来源：<a href="https://x.com/MrLarus/status/2131044842960777413">X</a></sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>完整提示词与命令 · 178 / 179</strong></summary>
+
+把想试的提示词赋给变量 `PROMPT`。执行对应命令会产生 API 费用。
+
+**A · 潮汐来信** · [No. 178](skills/gpt-image/references/gallery-typography-and-posters.md#no-178--letters-from-the-tide)
+
+```text
+为虚构的华语电影《潮汐来信》创作一张竖版 2:3 独立电影海报，直接输出海报本身，满版。画面来自一张轻微欠曝的 35 毫米胶片照片。视点在一座深靛蓝色的老渔屋里，画面三分之二是幽暗、起皮的蓝墙和一扇向外半开的蓝木门。门框偏右，形成一个窄而明亮的竖长方形。穿过门框可以看见远处淡青的天、水平的海平线和一只很小的白色渔船。午后斜光照进门槛，门内旧木椅上静静放着一个醒目的橘红色信封。没有人。右侧的大门是唯一的天然取景框，让目光从信封落到海面。左侧深蓝墙面留出大块暗部，手写四个清晰准确的象牙白中文大字“潮汐来信”，竖排一列，从上至下，笔势有呼吸感，不要书名号。左下角小号细衬线英文“LETTERS FROM THE TIDE”。全图只有这两组字。低饱和的蓝色电影颗粒，纸纤维清晰，安静，有未完成的故事感。无剧组名单、无水印、无边框、无样机。
+```
+
+```bash
+gpt-image --model gpt-image-2.6-flare --size 1024x1536 --quality medium --moderation auto --format png -p "$PROMPT" -f sea-door.png
+```
+
+**B · 风的底片** · [No. 179](skills/gpt-image/references/gallery-typography-and-posters.md#no-179--wind-negative)
+
+```text
+竖版 2:3 的独立电影海报，虚构片名《风的底片》。让画面像一张手工制作的真实植物蓝晒印相，平铺扫描，满版没有外框。主视觉是一枝巨大的野生蕨叶从画面左下对角斜向右上，沿深蓝色感光纸留下白色的透光剪影。小叶片边缘与细密的分叉叶脉有纤毫毕现的接触印痕。几根被风吹弯的细草叠成浅蓝色半透明影子。蓝晒药液在画面下方四分之一自然收笔，留下粗糙浓淡不匀的钴蓝刷痕、微小的水迹和露出纤维的暖白棉纸。不要画普通的绿色植物，不要立体花束。右下方留一片纸白，准确排印宋体中文片名“风的底片”，四字横排，不加书名号，下面小一号的英文细衬线大写“WIND NEGATIVE”。唯一的暖色是一根几乎看不见的暗朱红色细线从纸面左缘穿过叶茎。留白充足，文字克制，编辑感强。不要额外文案、日期、奖项、水印或标志。
+```
+
+```bash
+gpt-image --model gpt-image-2.6-flare --size 1024x1536 --quality medium --moderation auto --format png -p "$PROMPT" -f blue-herbarium.png
+```
+
+</details>
+
+<a id="style-examples"></a>
+
+## 两种借用风格的方法
+
+想画栈桥上的小狐狸，可以借 A 的墨线和水面倒影。想把家乡车站做成图标，可以借 B 的上下构图和轮廓提炼方法。
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/photography/tram-crane.png"><img src="docs/photography/tram-crane.png" width="100%" alt="电车站的纸鹤"/></a><br/>
+      <sub><strong>A · 电车站的纸鹤</strong><br/><code>"1024x1536"</code> · Codex 内置生图<br/>作者：@Hlivliver · 来源：<a href="https://x.com/Hlivliver/status/2130941619151249842">X</a></sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/typography-posters/alpine-mark.png"><img src="docs/typography-posters/alpine-mark.png" width="100%" alt="从缆车照片到交通图标"/></a><br/>
+      <sub><strong>B · 从缆车照片到交通图标</strong><br/><code>"1024x1536"</code> · Codex 内置生图<br/>作者：@Ziha_ai · 来源：<a href="https://x.com/Ziha_ai/status/2129816542179443076">X</a></sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>展开完整提示词与出处</strong></summary>
+
+两条提示词根据所列原帖重新创作。两张样图均由 Codex 内置生图工具从文字生成，工具未返回具体型号和质量档位。
+
+**A · 电车站的纸鹤** · [No. 172](skills/gpt-image/references/gallery-photography.md)
+
+```text
+A single portrait 2:3 editorial photograph with one hand-drawn visitor. Lens at puddle height at a Melbourne tram stop just after a late summer shower, at blue hour. In the immediate foreground, centered slightly right, a large, exquisitely simple cel-drawn origami crane stands on the wet platform edge facing left, its long wings lifted. The crane occupies half the frame width. The entire crane is a flat two-dimensional drawing: pale luminous powder-blue gouache and one darker blue shape, an irregular dark ink contour and three fine fold lines, with a tiny vermilion mark on the crown. Absolutely no modeled volume, paper fiber or realistic shading on the bird. One dark contact shadow underneath its two touching tips. In the lower quarter its broken blue reflection dissolves into a few concentric ripples. The rest is unmistakably real 35mm street photography: the old deep green and cream tram approaching out of focus from the upper left, two round warm headlights reflected across wet pavement, overhead wires and amber rain on glass. A single slim near vertical railing at far right overlaps just the very tip of one wing. Restrained teal, honey and midnight tones, cinematic natural grain, quiet atmosphere. Keep the full silhouette and its reflection legible. No people, lettering, badges, umbrella, cats, border, inset or watermark.
+```
+
+**B · 从缆车照片到交通图标** · [No. 173](skills/gpt-image/references/gallery-typography-and-posters.md)
+
+```text
+A single finished 2:3 vertical print with two exactly equal horizontal panels touching at the center. No frame, borders, gutters, lettering, logos or numbers. Upper 50 percent: an exquisite analogue color photograph, a single bright vermilion red alpine cable car suspended from a black diagonal cable high above a valley, slightly right of center. Broadside, three smoked charcoal rectangular windows and a simple metal suspension arm, clearly legible. Strong midday sunlight. One triangular ivory snow summit off to the left against a rich glacial blue sky, overlapping dark blue mountain ridges with aerial haze below. The black cable rises from lower left to upper right. Restrained fine grain, honest photographic detail, no graphic overlays. Lower 50 percent: warm uncoated ivory paper with a single centered, beautifully resolved modernist Swiss transport pictogram in flat screen-printed inks. Distill the photograph into its three most recognizable relationships: one diagonal black line at the identical angle, one small vermilion cabin hanging from that line on the right with three windows cut out of the red block, one glacial-blue triangular alpine peak on the left with an ivory notch. Bold economical shapes, perfect optical balance, plenty of untouched paper around the symbol. No enclosing circle, gradient or shadow. Keep this lower panel radically simpler than the photograph. The viewer should instantly see how the same geometry survives translation into a mark.
+```
+
+</details>
 
 <a id="creative-workflows"></a>
 
@@ -307,7 +575,23 @@ photorealistic, 3D render, flat vector style, pure cel shading, watercolor bleed
 | 从参考图提取 Prompt | [`get-prompt-from-image`](skills/get-prompt-from-image/SKILL.md) |
 | 在终端调用 | 下方 CLI 示例，按选定模型填写 `--model` |
 
-### 🎛️ 默认使用 Image 2.6
+<a id="model-selection"></a>
+
+### 模型选择
+
+可以在请求里点名模型，也可以通过终端环境变量 `GPT_IMAGE_MODEL` 设置个人默认。单次指定优先。两者都没设时，默认直连 OpenAI 的 GPT Image 2.6 Flare。失败时不会自动切换扣费渠道。
+
+设置 `OPENROUTER_API_KEY` 后，可以指定 **Nano Banana 3**、**Seedream 5.5**、**FLUX 3.1 Image**、**Qwen Image 3 Pro** 或 **MiniMax H3 Image**，每次从文字生成一张静态图。详见[格式和选项](skills/gpt-image/references/models.md#openrouter)。改图、蒙版和 GIF 继续使用 GPT Image 直连。
+
+```bash
+# 以下两条命令离线运行，不需要密钥
+gpt-image --list-models
+gpt-image --dry-run --model "Seedream 5.5" -p "Melbourne tram, screen-printed travel poster" --size portrait
+```
+
+去掉 `--dry-run` 才会发起一次付费请求。用 `export GPT_IMAGE_MODEL="Seedream 5.5"` 设置个人默认，用 `unset GPT_IMAGE_MODEL` 恢复原来的选择。
+
+### 直连 GPT Image
 
 | 模型 | 适合的起点 |
 |---|---|
@@ -316,9 +600,24 @@ photorealistic, 3D render, flat vector style, pure cel shading, watercolor bleed
 | `gpt-image-2.5-flare` / `gpt-image-2.5-sunburst` | 继续使用 2.5 工作流 |
 | `gpt-image-2` | 保留 Image 2 工作流 |
 
-不指定模型时，CLI 和 Skill 都使用 `gpt-image-2.6-flare`。Skill 会通过 `--model` 显式传入这个默认值，无需再确认；你指定其他模型时，就按你的选择执行。旧命令要继续使用 Image 2，加上 `--model gpt-image-2` 即可。
+OpenAI 直连支持生成和编辑 PNG、JPEG、WebP 和 GIF，默认质量为 `high`，草稿可以先用 `low`。2.5 和 2.6 还支持 `xhigh`、`max`。2.6 可用 `--complexity` 单独设置规划强度。序列图可以用 `gpt-image animate` 在本地组装成动图。已经测试过的 2.6 Flare 生图和参考图编辑见[运行记录](docs/image-2.6-samples.md)。
 
-CLI 支持生成和编辑 PNG、JPEG、WebP 和 GIF，默认质量为 `high`，草稿可以先用 `low`。2.5 和 2.6 还支持 `xhigh`、`max`。2.6 可用 `--format svg` 生成可编辑 SVG（仅限生成，`--svg-model` 指定写 SVG 的模型，默认 `gpt-6.1-sol`），`--complexity` 控制规划强度。标注编辑目前没有对应的 CLI 参数。序列图可以用 `gpt-image animate` 在本地组装成动图。已经测试过的 2.6 Flare 生图和参考图编辑见[运行记录](docs/image-2.6-samples.md)。
+通过 OpenAI 直连改图时，先把相关 PDF 页面导出为 PNG、WebP 或 JPG，再通过 `-i` 附加。参见[支持的参考图片格式](https://developers.openai.com/api/reference/python/resources/images/methods/edit)。提示词里的必需文字和编辑约束仍要说清楚。
+
+#### 可编辑 SVG
+
+<a href="docs/assets/lighthouse.svg"><img src="docs/assets/lighthouse.svg" width="142" alt="可编辑的灯塔图标"/></a>
+
+[这张实测图标](docs/assets/lighthouse.svg)有 15 条矢量路径。用下面的命令生成自己的版本。CLI 的 SVG 模式限 GPT Image 2.6 单张文生图，不接受参考图、蒙版或压缩。生成参考图和编写 SVG 分别计费。使用量会发到标准错误流，标准输出仍是文件路径。
+
+```bash
+gpt-image --model gpt-image-2.6-flare --format svg --quality low --complexity low --moderation auto \
+  -p 'Flat editable vector emblem depicting a small vermilion lighthouse with two cream stripes standing on three layered navy waves, a circular saffron sun behind it. Clean bold geometry, elegant negative space. Center on an ivory square. No text or lettering, no bitmap, shadows or gradients. Use simple closed paths and distinct fill colors.' -f lighthouse.svg
+```
+
+默认写 SVG 的模型是 `gpt-6.1-sol`。未启用作者模型选择的项目请传 `--svg-model auto`。[参数与实测记录](skills/gpt-image/references/models.md#editable-svg)
+
+#### 透明图标
 
 例如，用 2.6 Flare 生成一个透明背景图标：
 
@@ -378,6 +677,7 @@ Agent 会检查现有安装，选择对应的更新方式，再验证结果。�
 command -v gpt-image || true
 command -v uv >/dev/null && uv tool list | grep -E '^gpt-image-cli([[:space:]]|$)' || true
 test -n "${OPENAI_API_KEY:-}" && echo "OPENAI_API_KEY is already set (value hidden)"
+test -n "${OPENROUTER_API_KEY:-}" && echo "OPENROUTER_API_KEY is already set (value hidden)"
 ```
 
 <details>
@@ -516,7 +816,7 @@ Skill、插件和独立 CLI 是不同的安装；一个更新命令不一定覆�
 
 </details>
 
-> **API Key：** CLI 依次从进程环境、`.env`、`~/.env` 读取 `OPENAI_API_KEY`，保留已经设置的值。要避免使用本地 Key，请检查这三处；`unset OPENAI_API_KEY` 只清除进程变量。Codex 用户也可以选择由平台管理的内置生图工具。
+> **密钥** · 直连 OpenAI 用 `OPENAI_API_KEY`，OpenRouter 用 `OPENROUTER_API_KEY`。只需配置所选渠道。凭证依次从进程环境、当前目录的 `.env`、`~/.env` 读取。变量显式设为空值时不再回退。Codex 用户也可以点名使用内置工具。
 
 <a id="cli-reference"></a>
 
@@ -530,7 +830,10 @@ Skill、插件和独立 CLI 是不同的安装；一个更新命令不一定覆�
 | 标志 | 取值 | 默认值 | 适用范围 | 备注 |
 |---|---|---|---|---|
 | `-p, --prompt` | 字符串 | 必需 | 两者 | 完整的提示文本。 |
-| `--model` | 上述精确模型 ID | `gpt-image-2.6-flare` | 两者 | Skill 显式传入解析后的模型，包括默认模型。 |
+| `--model` | 型号 ID 或支持的 OpenRouter 名称 | `GPT_IMAGE_MODEL`，再到 `gpt-image-2.6-flare` | 两者 | 优先于个人默认。 |
+| `--list-models` | 开关 | 关 | 两者 | 离线列出支持的模型，无需提示词。 |
+| `--dry-run` | 开关 | 关 | 两者 | 只预览渠道、模型和参数。 |
+| `--aspect-ratio` | 如 `3:4` | `1:1` | OpenRouter | 搭配分辨率档位，见 [OpenRouter 选项](skills/gpt-image/references/models.md#openrouter)。下方参数按 OpenAI 直连说明。 |
 | `-f, --file` | 路径 | `./fig/YYYY-MM-DD-HH-MM-SS-<slug>.png` | 两者 | 明确输出路径。 |
 | `-i, --image` | 路径（可重复） | 不传 | 编辑 | 存在时走 `/v1/images/edits` 路由。 |
 | `-m, --mask` | 路径（PNG，带alpha通道） | 不传 | 编辑 | 不透明 = 保留，透明 = 重新生成。需要 `-i`。 |
@@ -540,7 +843,10 @@ Skill、插件和独立 CLI 是不同的安装；一个更新命令不一定覆�
 | `-n, --n` | 1-10 | 1 | 两者 | 批量生成。`n>1` 时文件名后缀依次为 `_0`、`_1`、… |
 | `--background` | `auto` · `opaque` · `transparent` | API 默认 | 两者 | 透明背景必须用 PNG/WebP；Image 2 的透明支持仍为预览。 |
 | `--moderation` | `auto` · `low` | `low` | 生成 | 这里默认用 `low`，更适合广泛探索提示词；如果你想回到更严格的 API 侧默认行为，就手动切到 `auto`。 |
-| `--format` | `png` · `jpeg` · `webp` · `gif` | `png` | 两者 | 响应编码格式。 |
+| `--format` | `png` · `jpeg` · `webp` · `gif` · `svg` | `png` | 直连 | SVG 仅 2.6 单张生成。 |
+| `--complexity` | `low` · `medium` · `high` | API 默认 | 2.6 | 控制生成或编辑的规划强度。 |
+| `--svg-model` | 作者模型 ID 或 `auto` | `gpt-6.1-sol` | SVG | auto 省略作者配置。 |
+| `--svg-effort` | 作者支持的推理强度 | 不传 | SVG | 无法与 `--svg-model auto` 同用。 |
 | `--frames` / `--frame-duration` | 2-16 / 20-2000 ms | API: 9 / 200 | GIF | 帧数与每帧时长；GIF 默认尺寸为 `auto`。 |
 | `--compression` | 0-100 | 不传 | 两者 | 仅适用于 JPEG/WebP。 |
 
@@ -577,7 +883,7 @@ result = client.images.generate(
 
 遇到需要参考图的编辑任务，在 CLI 上追加 `-i ref.png`（可重复）以及可选的 `-m mask.png`，或把 SDK 调用换成 `client.images.edit(...)` 并传 `image=[open(p, "rb") for p in refs]`。通用输出参数不变；`--moderation` 仅用于生成，不传给编辑接口。
 
-退出代码：`0` 成功 · `1` API/拒绝错误（完整响应体打印到 stderr） · `2` 参数错误或缺失 `OPENAI_API_KEY`。
+退出码 `0` 表示成功，`1` 表示服务错误或拒绝，`2` 表示参数有误或所选渠道缺少密钥。
 
 </details>
 
@@ -593,7 +899,7 @@ result = client.images.generate(
 <details>
 <summary><strong>显示提示词笔记</strong></summary>
 
-这些笔记参考了 [Image 2 Cookbook](skills/gpt-image/references/openai-cookbook.md)。[2.5 参考索引](skills/gpt-image/references/openai-image-2.5.md)按任务整理官方指南，迁移说明另放一份文件。使用 Image 2 时，先找一个图库案例；使用 2.5 时，选好模型、说清需求就可以开始，需要帮助再查对应的任务指南。API 参数见[模型说明](skills/gpt-image/references/models.md)，社区模板各自保留来源标注。
+这些笔记参考了 [Image 2 Cookbook](skills/gpt-image/references/openai-cookbook.md)。[2.5 参考索引](skills/gpt-image/references/openai-image-2.5.md)按任务整理官方指南，迁移说明另放一份文件。各模型都能借用图库风格，已经写好的详细提示词也可以直接使用。API 参数见[模型说明](skills/gpt-image/references/models.md)，社区模板各自保留来源标注。
 
 1. **先结构，再目标。** 使用一致的顺序：`背景/场景 → 主体 → 关键细节 → 限制条件`，并**说明预期用途**（广告、UI 原型、信息图），以便模型选择正确模式和润色等级。
 2. **任何格式都可；一致性更重要。** 简短提示、描述段落、JSON 风格结构、指令风格提示和标签式提示均可。建议选择便于阅读和维护的提示词格式。
@@ -648,7 +954,7 @@ result = client.images.generate(
 
 ## 🎨 分类图库
 
-> 展开分类即可查看图片和提示词。完整的 171 个提示词见 [`gallery.md`](skills/gpt-image/references/gallery.md) 及其链接的 `gallery-*.md` 分类文件。
+> 展开分类即可查看图片和提示词。完整的 191 个提示词见 [`gallery.md`](skills/gpt-image/references/gallery.md) 及其链接的 `gallery-*.md` 分类文件。
 >
 > **来源标签。** `Curated` 表示由本 repo 整理、改写或重新设计的 prompt / image；外部来源条目继续保留可见的作者和来源链接。
 
@@ -1058,8 +1364,6 @@ Create a square 3x3 worldbuilding set for an original dark-fantasy universe call
 一位十几岁的机甲少女，苍白的皮肤沾染着煤烟和盐雾，锐利的琥珀色眼睛带有发光的HUD准星，及腰的灰白色头发绑成高马尾，在海风中飘扬，哑光枪金属外骨骼装甲护住肩膀、前臂和小腿，关节处露出液压活塞，胸甲有发光的青色冷却管线，超大号染满油渍的飞行员夹克半滑落一肩，巨大的轨道炮架在右肩，颈项悬挂军牌和磨损的红色缎带，站在倾斜钢平台生锈的边缘偏左处，平台向深色海面凸出，体重偏向一条腿，左手攥着炮带，头略微转向镜头，目光坚定且沉静，背部推进器冒着蒸汽，马尾和夹克在盐风中横向飘扬，黄昏时分一座废弃海上城市，巨大的未知用途超级结构从海洋中错落耸立剪影，骨白色的整体塔楼与附着了藤壶的钢铁融合，巨大的环形构筑在破碎角度倾斜，生锈的骨架吊车架穿过死线缆，支柱间黑暗的波浪滚动，脚下半吞噬的沉船，浓厚的海雾笼罩基座而上部结构刺破斑驳天空，塔顶散布微弱闪烁的灯光如远方眼睛，情绪化的低调光源，阴天带来冷青绿色环境光，右摄像机方向远处建筑透出温暖琥珀色钠灯光，背后低悬太阳形成强烈逆光勾勒剪影，体积感神光穿越海雾，装甲湿润的高光反射，35mm变形镜头，轻微低角度从肩膀后仰望结构，中景宽幅镜头，浅景深前景生锈处柔焦，水平镜头光晕，细腻大气雾霭将远方超级结构压缩成分层剪影，电影感动漫主视觉，画意数字插画，线条清晰，去饱和的海洋调色板包含青色、骨白和铁锈色，点缀少量暖色光，胶片颗粒，高对比编选海报美学。格式16:9。
 ```
 
-
----
 ---
 
 #### Neon Orchid District 赛博朋克设定板

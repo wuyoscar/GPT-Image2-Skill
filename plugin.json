@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gpt-image",
-  "version": "0.3.0",
-  "description": "GPT Image prompt gallery and agent skills with a CLI for generation, editing and local sprite animation. Defaults to Image 2.6 Flare.",
+  "version": "0.4.0",
+  "description": "Browse style references, generate images with GPT Image or OpenRouter, edit with GPT Image and animate sprite sheets locally.",
   "author": {
     "name": "wuyoscar",
     "url": "https://github.com/wuyoscar"

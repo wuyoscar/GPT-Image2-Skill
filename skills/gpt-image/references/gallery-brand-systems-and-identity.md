@@ -1,6 +1,6 @@
 # 🧩 Brand Systems & Identity
 
-Range: No. 60–62 · Count: 3
+Range: No. 60–62, 188 · Count: 4
 
 Load this file only when the request matches this category. For cross-cutting writing rules, pair it with `craft.md`.
 
@@ -36,3 +36,27 @@ Create a clean brand kit presented as one square modular board for a fictional r
 ```text
 Playful brand kit for "Mochi Metro", bold colors, fun typography, modern layout, modular square board with logo studies, packaging snippets, posters, app icons, stickers, UI fragments, and a cheerful Tokyo-snack visual system. Crisp alignment, dense but clean, highly polished design presentation.
 ```
+
+### No. 188 · Nine shots of one cherry can
+
+- Image: `docs/brand-systems-identity/berry-board.png`
+- Preview: `docs/assets/previews/berry-board.webp` (600 px wide, WebP).
+
+  <a href="../../../docs/brand-systems-identity/berry-board.png"><img src="../../../docs/assets/previews/berry-board.webp" alt="Nine shots of one cherry can" width="420"/></a>
+
+- Metadata: OpenRouter · `qwen/qwen-image-3-pro` · `1024x1024` · `1K` · 2026-12-13 · Author: @firatbilal · Source: [X](https://x.com/firatbilal/status/2130675406177026164)
+- Adaptation: Describe a simple mark once and assign each frame a distinct crop, material or action.
+
+**Prompt**
+
+```text
+A square three-by-three art director's contact sheet for a single fictional sparkling cherry drink. Nine equal square photo panels, perfectly aligned, separated by hairline cream gutters. The hero is always the same short cylindrical pale pink beverage can, silver pull tab, one oversized dark cherry-red circle printed dead center with two small white dots in it, no lettering anywhere. Repeat the identical circle mark and can proportions. First row: front view on powder pink, extreme macro of the red dot with condensation, overhead view of the silver lid beside a pair of real cherries. Middle row: can balanced diagonally on one clear ice cube, straight-on can against dark crimson with a dramatic hard shadow, tight crop of pink aluminum against a curling red ribbon. Bottom row: three cans in a diagonal line on cream, whole can surrounded by dark cherries, single small can centered in a large pink field. Punchy editorial flash, deep red and blush, geometrically simple compositions, real metal and ice, coherent brand art direction across all nine. No titles, no numbers, no type, no hands, no extra borders.
+```
+
+**CLI** · Set `PROMPT` to the text above.
+
+```bash
+gpt-image --model qwen/qwen-image-3-pro --size 1k --aspect-ratio 1:1 --format png -p "$PROMPT" -f berry-board.png
+```
+
+- Visual check: The grid has nine panels and the two-dot mark recurs. Can proportions vary slightly between crops.

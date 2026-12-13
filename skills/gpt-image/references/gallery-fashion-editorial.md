@@ -1,6 +1,6 @@
 # 👗 Fashion Editorial
 
-Range: No. 130–136 · Count: 7
+Range: No. 130–136, 190 · Count: 8
 
 Load this file only when the request matches this category. For cross-cutting writing rules, pair it with `craft.md`.
 
@@ -80,3 +80,26 @@ A high-end studio photoshoot featuring a half-body portrait of a person in their
 ```text
 Dramatic, low-angle ground perspective full-body shot captured with a 50mm lens at f/1.4, featuring a stylish bearded man with slicked-back hair and aviator glasses, wearing tailored high-fashion modern clothing, standing on the platform of Trocadéro at night. He is dressed in a structured black velvet blazer over a black cashmere roll-neck sweater, tailored black trousers, and polished black boots, looking up intently at the fully illuminated Eiffel Tower, which dominates the background. Directly behind him is a deep sapphire blue Bugatti Chiron reflecting the surrounding city lights. One foot is planted on the rear tire, with his body leaning casually back. Use a shallow depth of field, rendering distant Parisian street lights and crowd into creamy bokeh. Spotlighting from city lamps creates dramatic, high-contrast shadows. Photorealistic, cinematic, luxury high-fashion editorial aesthetic.
 ```
+
+### No. 190 · Brocade on the winter lake
+
+- Image: `docs/fashion-editorial/snow-brocade.png`
+
+  <a href="../../../docs/fashion-editorial/snow-brocade.png"><img src="../../../docs/fashion-editorial/snow-brocade.png" alt="Brocade on the winter lake" width="420"/></a>
+
+- Metadata: OpenRouter · `bytedance-seed/seedream-5-5` · `832x1110` · `1K` · 2026-12-13 · Author: @krienknight · Source: [X](https://x.com/krienknight/status/2121267486016630968)
+- Adaptation: Counter the receding stone path with a scarf blown across the image. Use backlight to reveal thread and fabric.
+
+**Prompt**
+
+```text
+竖构图 3:4，中国冬日服饰杂志的整版实景摄影。薄雪初停，湖畔一条湿润的石堤拐向画面右后的远山，尽头只有一座灰瓦小亭。画面中央略偏右，一位 32 岁的成年中国女性站在堤岸上，背向镜头略微回头，长披风被风轻轻扬起。全身入镜，发髻与鞋底都保留空间。她穿墨松绿色织锦长披风，衣摆以银线绣出一片疏密有致的松枝和两只白鹤，披风内是暖白色素绸长裙。发髻插一根白玉簪。一条暗朱红长围巾水平飘向左侧，映在浅青色湖面上。左后方低角度的清晨阳光勾亮发丝、织锦和薄雪。中长焦镜头，压缩层层远山，淡淡胶片颗粒，肤质自然，刺绣和长裙的褶皱真实。端庄、非露骨、无裸露，无题字、无标志、无水印。
+```
+
+**CLI** · Set `PROMPT` to the text above.
+
+```bash
+gpt-image --model bytedance-seed/seedream-5-5 --size 1k --aspect-ratio 3:4 --format png -p "$PROMPT" -f snow-brocade.png
+```
+
+- Visual check: The cranes on the cloak and the scarf stand out. The scarf dips toward the water.

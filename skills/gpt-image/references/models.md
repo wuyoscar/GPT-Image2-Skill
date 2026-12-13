@@ -1,4 +1,49 @@
-# GPT Image model selection and API notes
+# Model selection and API notes
+
+Use the [gallery](gallery.md) for style references. Choose the model independently.
+An explicit `--model` wins over the exported `GPT_IMAGE_MODEL` environment variable.
+With neither set, use GPT Image 2.6 Flare directly. A key's presence never chooses
+a provider. If the user wants to see their options, run `gpt-image --list-models`.
+
+## OpenRouter
+
+The CLI supports one text-to-image still on the following routes. Use the display
+name in quotes or the exact ID. A personal default can be set in the shell with
+`export GPT_IMAGE_MODEL="Seedream 5.5"`. Use `unset GPT_IMAGE_MODEL` to clear it.
+Keys can come from dotenv files. The model preference comes from the process
+environment so entering a project directory does not change billing routes.
+
+| Name | OpenRouter ID | Resolution | Saved formats | Optional controls |
+|---|---|---|---|---|
+| Nano Banana 3 | `google/gemini-nano-banana-3` | 1K, 2K, 4K | PNG | background |
+| Seedream 5.5 | `bytedance-seed/seedream-5-5` | 1K, 2K | PNG, JPEG | background |
+| FLUX 3.1 Image | `black-forest-labs/flux-3-1-image` | 1K, 2K, 4K | PNG, JPEG | quality low or high |
+| Qwen Image 3 Pro | `qwen/qwen-image-3-pro` | 1K, 2K | PNG | none |
+| MiniMax H3 Image | `minimax/minimax-h3-image` | 1K, 2K, 4K | PNG, JPEG, WebP | none |
+
+Use `--size 1k` with `--aspect-ratio 3:4` for a portrait. Supported ratios are
+`1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16` and `16:9`. A shape
+shortcut alone sets the ratio at 1K. Defaults are 1K, square, one PNG.
+Google and Qwen choose the wire encoding, which the CLI normalizes to PNG.
+Use a matching file extension. No pixel literals, uploads, masks, GIF, compression,
+user identifier, input fidelity or moderation settings on this route.
+For a transparent background choose PNG and a model with background support.
+
+```bash
+gpt-image --dry-run --model "FLUX 3.1 Image" --size 1k --aspect-ratio 4:5 -p "Preview"
+gpt-image --model "Seedream 5.5" --size portrait -p "Screen-printed travel poster of a Melbourne tram" -f tram.png
+```
+
+Only the second command makes a paid request. It requires `OPENROUTER_API_KEY`.
+The CLI sends one request to [OpenRouter Images](https://openrouter.ai/docs/guides/overview/multimodal/image-generation)
+with provider fallback disabled. Model options were checked against the
+[image catalog](https://openrouter.ai/api/v1/images/models) on 2026-12-13.
+On 2026-12-13, text-only generations at 1K succeeded on Seedream 5.5, FLUX 3.1 Image,
+Qwen Image 3 Pro and MiniMax H3 Image. The Nano Banana 3 call returned HTTP 403.
+See the [run notes](../../../docs/december-samples.md) for tested settings and scope.
+Individual accounts may have different access.
+
+## Direct OpenAI
 
 2.6 model IDs and quality options checked against official OpenAI documentation on 2026-11-06. Earlier validation records below retain their original dates. This is the active
 API reference for this skill; `openai-cookbook.md` remains an earlier GPT Image 2
@@ -19,11 +64,11 @@ The 2.5 models also have snapshots ending in `-2026-09-08`. There is no document
 bare `gpt-image-2.5` API alias. A name such as “GPT 2.5” is a request to clarify,
 not a reason to silently choose a model or send an invented ID.
 
-Use 2.6 Flare when no model is specified or the user requests “latest” / “Image
-2.6”. No confirmation is needed for that default. Preserve explicit model IDs
+Use 2.6 Flare for “latest GPT Image” / “Image 2.6” or when there is no
+explicit or configured choice. No confirmation is needed for that default. Preserve explicit model IDs
 and previously selected models. Unqualified Flare/Sunburst means the 2.6 variant
 unless this task already selected another version. Clarify an ambiguous older
-family or typo. Always pass the resolved ID explicitly with `--model`.
+family or typo. Pass a user-selected ID explicitly with `--model`.
 
 The CLI default is now `gpt-image-2.6-flare`, replacing `gpt-image-2`. To reproduce
 an older workflow, pin its model explicitly. This is a fixed default for this
@@ -42,7 +87,8 @@ endpoints. No Responses API migration is needed.
 | `quality` | 2.5/2.6: `low`, `medium`, `high`, `xhigh`, `max`, `auto`. Image 2: through `high` plus `auto`. CLI default remains `high`. |
 | `size` | `auto`, a CLI shortcut, or `WIDTHxHEIGHT`; see limits below. |
 | `background` | `auto`, `opaque`, `transparent`. Transparency requires `png` or `webp`, not `jpeg`. |
-| `output_format` | `png` (default), `jpeg`, `webp`; 2.6 also `gif` in this CLI. |
+| `output_format` | `png` (default), `jpeg`, `webp`, plus `gif` and single-generation `svg` on 2.6. |
+| `complexity` | 2.6 generation or edit planning. Choose low, medium or high independently of quality. |
 | `output_compression` | Integer 0–100 for JPEG/WebP. Do not request compression for PNG. |
 | `n` | 1–10; default 1. More images require the user's authorization. |
 | `user` | Optional end-user identifier, forwarded unchanged. |
@@ -98,14 +144,7 @@ masks and compression. Frame sizes must be multiples of 16; the API checks the
 request pixel budget. A native 9-frame Flare GIF edit was inspected on 2026-11-09.
 `gpt-image animate` also assembles a sprite sheet locally with no API request.
 See [creative workflows](../../../docs/creative-workflows.md) for results and limits.
-`--format svg` (2.6 generations only, `n=1`, no compression) sends
-`svg: {model, reasoning?}`; the author model defaults to `gpt-6.1-sol` and the
-API returns 400 `missing_required_parameter` without it. `--complexity`
-(`low`/`medium`/`high`, 2.6 only) is forwarded on generations and edits.
-Live check on 2026-11-17: 2.6 Flare, `quality=medium`, logo prompt with a
-two-word wordmark, returned a static SVG in ~60 s (reference 1132 image tokens;
-author `gpt-6.1-sol` 2236 in / 1595 out tokens). The CLI reports `usage` and
-`svg_usage` on stderr. Markup-guided editing is not exposed by this CLI yet.
+Markup-guided editing is not exposed by this CLI yet.
 Historical 2.5 samples are not evidence of 2.6 output quality.
 
 The dependency floor is `openai>=2.32.0`. This 2.6 update was tested with
@@ -139,6 +178,14 @@ each selected model and endpoint. Record exact model, prompt, size, quality,
 response/error, and output path. Check transparency, exact text, requested edits and preserved regions.
 Do not treat mocked requests, model listings, or another author's examples as
 successful local image generation.
+
+## Editable SVG
+
+This CLI currently accepts SVG for direct GPT Image 2.6 generation with one output, no image, mask, or compression and a default size of `auto`. The [OpenAI guide](https://developers.openai.com/api/docs/guides/image-generation#generate-svg-output) also documents raster-input edits. This CLI does not expose SVG edits.
+
+The default `--svg-model gpt-6.1-sol` sets the author. If your project does not have author selection enabled, specify `--svg-model auto` to omit the entire `svg` object. With a named model, `--svg-effort` sets its optional reasoning effort. A rejection must not trigger a second paid attempt.
+
+On 2026-12-13, Flare with low quality and low complexity returned the [lighthouse](../../../docs/assets/lighthouse.svg). The response reported 962 image output tokens and 2,338 input / 1,404 output tokens for the author. The file rendered locally and contains 15 paths, 5 groups and a rectangle. This verifies the explicit author route on one project. The omitted-author route was tested offline.
 
 ## Official sources
 
