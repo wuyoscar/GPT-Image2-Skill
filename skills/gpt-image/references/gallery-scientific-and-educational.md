@@ -1,6 +1,6 @@
 # 🔬 Scientific & Educational
 
-Range: No. 123–129 · Count: 7
+Range: No. 123–129, 191 · Count: 8
 
 Load this file only when the request matches this category. For cross-cutting writing rules, pair it with `craft.md`.
 
@@ -80,3 +80,27 @@ Create a polished meteorology infographic showing a mid-latitude cyclone system 
 ```text
 Produce a detailed geological cross-section poster of layered earth strata cutting through a fictional canyon basin. Use a natural scientific palette of sandstone beige, iron oxide red, shale gray, limestone cream, basalt charcoal, and muted green vegetation above ground. Show clearly differentiated layers, a fault line, an aquifer, fossil-bearing beds, and a volcanic intrusion. Add crisp in-image text: "Geological Cross-Section", "Solterra Basin", "Scale 0-500 m", and labels "Sandstone", "Shale", "Limestone", "Coal Seam", "Aquifer", and "Basalt Dike". Include a vertical scale with "0 m", "100 m", "250 m", and "500 m". Add small annotations "Marine fossils" and "Groundwater flow" with arrows. The composition should be highly legible, educational, and neatly diagrammed, with clean linework, correct label placement, balanced annotation density, and publication-quality scientific illustration clarity.
 ```
+
+### No. 191 · A fox emerges from noise
+
+- Image: `docs/scientific-educational/denoise-comic.png`
+- Preview: `docs/assets/previews/denoise-comic.webp` (600 px wide, WebP).
+
+  <a href="../../../docs/scientific-educational/denoise-comic.png"><img src="../../../docs/assets/previews/denoise-comic.webp" alt="A fox emerges from noise" width="420"/></a>
+
+- Metadata: OpenRouter · `qwen/qwen-image-3-pro` · `1024x1024` · `1K` · 2026-12-13 · Author: @mathisonian · Source: [X](https://x.com/mathisonian/status/2130774869646442688)
+- Adaptation: Keep the subject in one position and let the amount of noise carry the sequence. Give each panel one short caption.
+
+**Prompt**
+
+```text
+A square teaching comic explaining the sampling stage of a text-conditioned diffusion model. Exactly four equal panels in a clean 2 by 2 grid separated by warm white gutters. Each panel has a small uppercase black hand-lettered caption strip at the top and a square picture below. Read left to right, then top to bottom. Panel one caption "1  START WITH NOISE" above a square filled entirely with dense random blue, coral and white speckles. No subject yet. Panel two caption "2  GUIDE WITH TEXT" above a speckled square with a faint reddish patch. A small white speech balloon inside this second panel says "A RED FOX". Panel three caption "3  DENOISE IN STEPS" above a clearly recognizable but still grainy red fox sitting in profile facing right against a midnight blue field. Panel four caption "4  FINAL IMAGE" above the same seated red fox in the same position and size, its large white-tipped tail curled around its feet, now crisply inked on a flat blue background. Friendly instructional zine, bold simple outlines and limited vermilion and indigo, no additional labels or decoration, no arrows. Make each of the five quoted text strings clean and exact.
+```
+
+**CLI** · Set `PROMPT` to the text above.
+
+```bash
+gpt-image --model qwen/qwen-image-3-pro --size 1k --aspect-ratio 1:1 --format png -p "$PROMPT" -f denoise-comic.png
+```
+
+- Visual check: The captions and fox are readable. This is a conceptual teaching sketch. The panels are not recorded intermediate states of a model.

@@ -1,6 +1,6 @@
 # 📷 Photography
 
-Range: No. 63–67, 164 · Count: 6
+Range: No. 63–67, 164, 172, 186–187 · Count: 9
 
 Load this file only when the request matches this category. For cross-cutting writing rules, pair it with `craft.md`.
 
@@ -132,3 +132,69 @@ gpt-image --model gpt-image-2.6-flare -i docs/character-design/character-sheet.p
 
 - Visual QA: Nine cells show a blocked lens, bad framing, motion blur, spilled drinks and rain. Hair, glasses and jacket details recur, but the result shifts toward live-action cosplay; exact facial identity is not guaranteed.
 - Run record: [Image 2.6 community samples](../../../docs/image-2.6-samples.md).
+
+### No. 172 · A paper crane at the tram stop
+
+- Image: `docs/photography/tram-crane.png`
+
+  <img src="../../../docs/photography/tram-crane.png" alt="Flat blue paper crane reflected in a rain puddle beside a Melbourne tram" width="420"/>
+
+- Metadata: `1024x1536` · Codex built-in image generation · 2026-12-13 · Author: @Hlivliver · Source: [X](https://x.com/Hlivliver/status/2130941619151249842)
+- Adaptation: A new text-only scene inspired by the original mixed-media treatment. The host did not report an exact model ID or quality setting.
+- Reuse: Specify which object obeys the rules of illustration and which surfaces obey the rules of photography. Give them one shared contact shadow or reflection. Change the setting and the drawn subject together.
+
+**Prompt**
+
+```text
+A single portrait 2:3 editorial photograph with one hand-drawn visitor. Lens at puddle height at a Melbourne tram stop just after a late summer shower, at blue hour. In the immediate foreground, centered slightly right, a large, exquisitely simple cel-drawn origami crane stands on the wet platform edge facing left, its long wings lifted. The crane occupies half the frame width. The entire crane is a flat two-dimensional drawing: pale luminous powder-blue gouache and one darker blue shape, an irregular dark ink contour and three fine fold lines, with a tiny vermilion mark on the crown. Absolutely no modeled volume, paper fiber or realistic shading on the bird. One dark contact shadow underneath its two touching tips. In the lower quarter its broken blue reflection dissolves into a few concentric ripples. The rest is unmistakably real 35mm street photography: the old deep green and cream tram approaching out of focus from the upper left, two round warm headlights reflected across wet pavement, overhead wires and amber rain on glass. A single slim near vertical railing at far right overlaps just the very tip of one wing. Restrained teal, honey and midnight tones, cinematic natural grain, quiet atmosphere. Keep the full silhouette and its reflection legible. No people, lettering, badges, umbrella, cats, border, inset or watermark.
+```
+
+- Visual check: The crane retains its ink outline and casts a broken blue reflection. Its wingtip meets the rail, but the overlap is ambiguous.
+
+### No. 186 · A botanist on the page
+
+- Image: `docs/photography/field-notes.png`
+- Preview: `docs/assets/previews/field-notes.webp` (600 px wide, WebP).
+
+  <a href="../../../docs/photography/field-notes.png"><img src="../../../docs/assets/previews/field-notes.webp" alt="A botanist on the page" width="540"/></a>
+
+- Metadata: OpenRouter · `black-forest-labs/flux-3-1-image` · `1154x866` · `1K, high` · 2026-12-13 · Author: @Gdgtify · Source: [X](https://x.com/Gdgtify/status/2112915560837292047)
+- Adaptation: Repeat one plant as a drawing and as a physical specimen. Include a familiar full-size tool to anchor the scale.
+
+**Prompt**
+
+```text
+An imagined naturalist's workbench photographed as a physical miniature, landscape 4:3. At a forty-five degree angle we look down on a full-size open field notebook with yellowed pages. On the left page is a single gorgeous detailed botanical drawing of the unfurling spiral tip of a fern in green ink with delicate cross-hatching. On the right page stands a tiny adult field botanist in a khaki jacket, only as tall as the page is wide divided by four. Seen from the back, she has set up a tiny folding wooden stool and miniature easel, carefully drawing an actual curled green fern shoot taller than herself growing directly from the gutter of the notebook. A full-size chipped red pencil lies diagonally along the near edge. The wooden desk and brass magnifier are softly out of focus. Amber sidelight, fibers, tiny shadows firmly on the paper, subtle film grain, precise visible scale contrast. An intimate work of miniature craftsmanship photographed close up. No type, no visible words, no borders or grids.
+```
+
+**CLI** · Set `PROMPT` to the text above.
+
+```bash
+gpt-image --model black-forest-labs/flux-3-1-image --size 1k --aspect-ratio 4:3 --quality high --format png -p "$PROMPT" -f field-notes.png
+```
+
+- Visual check: The red pencil establishes scale and the two curled fern tips correspond. The botanist stands beside the easel.
+
+### No. 187 · A village in a dewdrop
+
+- Image: `docs/photography/dew-lane.png`
+- Preview: `docs/assets/previews/dew-lane.webp` (600 px wide, WebP).
+
+  <a href="../../../docs/photography/dew-lane.png"><img src="../../../docs/assets/previews/dew-lane.webp" alt="A village in a dewdrop" width="540"/></a>
+
+- Metadata: OpenRouter · `minimax/minimax-h3-image` · `1184x880` · `1K` · 2026-12-13 · Author: @RockGrokAI · Source: [X](https://x.com/RockGrokAI/status/2131103404835451378)
+- Adaptation: Set the scale with one oversized natural object and ask for the surroundings to refract through it.
+
+**Prompt**
+
+```text
+One landscape 4:3 macro photograph, an entire quiet street built at model railway scale in the curve of a garden leaf. High oblique view. Five tiny gabled cottages with alternating faded red and slate roofs sit on opposite sides of a slender S-shaped lane. A little sunflower-yellow mail van pauses beside one bright red postbox. One enormous perfectly spherical dew drop sits on the lawn, nearly the size of a cottage. A smaller glinting droplet on a spruce branch. Hide an inverted refracted image of a roof in the large drop. Thick velvety model grass, visible leaf veins near the edge, tiny fences and warm lit windows, no full-size people. Golden early morning sunlight rakes from one side, long narrow shadows. Focus across the central houses, van and dewdrop, creamy bokeh ahead and beyond. Strong coherent scale, tangible handcrafted materials, moss greens and warm cream, no labels, no text.
+```
+
+**CLI** · Set `PROMPT` to the text above.
+
+```bash
+gpt-image --model minimax/minimax-h3-image --size 1k --aspect-ratio 4:3 --format png -p "$PROMPT" -f dew-lane.png
+```
+
+- Visual check: A tiny roof appears upside down inside the drop. The larger village sits on the leaf around it.

@@ -73,6 +73,13 @@ an installed CLI, run `gpt-image --version`, `gpt-image --help`, and
 `uv run <plugin-root>/skills/gpt-image/scripts/generate.py`; package metadata may
 be absent there, so also inspect the plugin manifest version.
 
+For style and model selection, check the installed CLI's help for `--dry-run`
+and `--list-models`. If available, run `gpt-image --list-models` and
+`gpt-image --dry-run --model "Seedream 5.5" -p "preview"`. Expect the
+`openrouter` channel and `bytedance-seed/seedream-5-5` without a paid request.
+If those options are missing, report the older backend. Do not test a new model
+on it. The skill and the executable may have been installed separately.
+
 Report the installed source, scope, version and checks. Tell the user to start a
 new agent session to load updated instructions. Installation does not require an
 API key or a paid image request. Existing API-key settings must remain unchanged;

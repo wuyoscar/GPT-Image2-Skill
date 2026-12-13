@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## v0.4.0 — 2026-12-13
 
-- Add `--format svg` for GPT Image 2.6 editable SVG output, with `--svg-model` (default `gpt-6.1-sol`, required by the API) and `--svg-effort`. SVG is generations-only, `n=1`, and defaults to `size=auto`.
-- Add `--complexity low|medium|high` for GPT Image 2.6.
-- Report image token usage and SVG author usage on stderr after each successful request.
+- Let the agent borrow a gallery style for a new subject on any supported model. The 31 categories now include 191 examples, up from 171. The two mixed-media examples use the built-in Codex tool. See the [December run notes](docs/december-samples.md) for the other 18 prompts and their results.
+- Include [#36](https://github.com/wuyoscar/GPT-Image2-Skill/pull/36) by @myWsq for direct Image 2.6 SVG generation, complexity and usage reporting. Add `--svg-model auto` for projects without author selection and an [editable example](docs/assets/lighthouse.svg).
+- Keep direct GPT Image generation, editing and GIFs. Add OpenRouter text-to-image for Nano Banana 3, Seedream 5.5, FLUX 3.1 Image, Qwen Image 3 Pro and MiniMax H3 Image.
+- Select a model per request or export `GPT_IMAGE_MODEL` for a personal default. With neither set, generation still uses GPT Image 2.6 Flare through OpenAI. Check the route offline with `--dry-run` or list choices with `--list-models`.
+- Repair the community image links and synchronize the bilingual showcases.
 
 ## v0.3.0 — 2026-11-09
 

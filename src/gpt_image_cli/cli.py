@@ -7,7 +7,7 @@
 #     "Pillow>=12.0",
 # ]
 # ///
-"""General-purpose CLI for OpenAI GPT Image 2, 2.5 and 2.6.
+"""GPT Image 2, 2.5 and 2.6, plus selected OpenRouter text-to-image models.
 
 Mirrors the two official endpoints from the OpenAI cookbook using the official
 `openai` Python SDK:
@@ -51,6 +51,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import json
 import os
 import re
 import sys
@@ -62,9 +63,14 @@ from typing import Any
 from dotenv import load_dotenv
 from openai import APIError, OpenAI
 
+if __package__:
+    from . import openrouter
+else:  # PEP 723 script entry point
+    import openrouter
+
 
 def _load_env_chain() -> None:
-    """Resolve OPENAI_API_KEY without overriding runtime-provided env.
+    """Resolve credentials and settings without overriding runtime-provided env.
 
     Order: process env → ./.env → ~/.env. Existing process env wins so
     hosted agents or explicit shell exports are not replaced by local files.
@@ -85,6 +91,8 @@ SIZE_SHORTCUTS: dict[str, str] = {
 }
 
 DEFAULT_MODEL = "gpt-image-2.6-flare"
+OPENAI_MODELS = (DEFAULT_MODEL, "gpt-image-2.6-sunburst", "gpt-image-2.5-flare",
+                 "gpt-image-2.5-sunburst", "gpt-image-2")
 DEFAULT_SIZE = "1024x1024"
 DEFAULT_MODERATION = "low"
 # Text model that authors SVG output from the reference image. The API requires
@@ -117,7 +125,7 @@ def model_rejects_input_fidelity(model: str) -> bool:
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(
         prog="gpt-image",
-        description="Call OpenAI GPT Image 2/2.5/2.6 (generations or edits) via the official openai Python SDK.",
+        description="Use GPT Image directly (OPENAI_API_KEY) or generate stills with OpenRouter (OPENROUTER_API_KEY).",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Local animation: gpt-image animate --help (sprite sheet to GIF and HTML preview).",
     )
@@ -127,7 +135,9 @@ def parse_args() -> argparse.Namespace:
     except PackageNotFoundError:
         package_version = "uninstalled source"
     p.add_argument("--version", action="version", version=f"gpt-image-cli {package_version}")
-    p.add_argument("-p", "--prompt", required=True, help="Text prompt / edit instruction.")
+    p.add_argument("-p", "--prompt", help="Text prompt / edit instruction.")
+    p.add_argument("--list-models", action="store_true", help="List the built-in model choices offline and exit.")
+    p.add_argument("--dry-run", action="store_true", help="Preview model and request settings without generating or saving images.")
     p.add_argument(
         "-f", "--file",
         help="Output path. Auto-generated as YYYY-MM-DD-HH-MM-SS-<slug>.<ext> if omitted "
@@ -143,15 +153,16 @@ def parse_args() -> argparse.Namespace:
         help="Alpha-channel PNG mask (opaque = preserved, transparent = regenerated). "
              "Edits endpoint only; requires -i.",
     )
-    p.add_argument("--model", default=DEFAULT_MODEL, help=f"Model ID. Default {DEFAULT_MODEL}; also supports gpt-image-2.6-sunburst, gpt-image-2.5-flare, gpt-image-2.5-sunburst, and gpt-image-2.")
+    p.add_argument("--model", help=f"Default {DEFAULT_MODEL}. Overrides the GPT_IMAGE_MODEL environment variable. See --list-models.")
+    p.add_argument("--aspect-ratio", choices=openrouter.RATIOS, help="OpenRouter only. Pair with a resolution tier such as --size 1k.")
     p.add_argument(
         "--size", default=None,
         help="Image size. Accepts literals (1024x1024, 1536x1024, 2048x2048, 3840x2160, "
-             "model-supported WIDTHxHEIGHT) or shortcuts "
+             "model-supported WIDTHxHEIGHT) for OpenAI. OpenRouter accepts resolution tiers or shapes. Shortcuts: "
              "(1k, 2k, 4k, portrait, landscape, square, wide, tall). Default 1024x1024; GIF defaults to auto.",
     )
     p.add_argument(
-        "--quality", default="high", choices=["auto", "low", "medium", "high", "xhigh", "max"],
+        "--quality", choices=["auto", "low", "medium", "high", "xhigh", "max"],
         help="Rendering fidelity / budget knob. Default high; xhigh/max require GPT Image 2.5 or 2.6. "
              "Use low for cheap drafts, medium for normal exploration, high for final text-heavy or shipping-facing assets.",
     )
@@ -161,7 +172,7 @@ def parse_args() -> argparse.Namespace:
         help="`transparent` requires png or webp. Default API-side auto.",
     )
     p.add_argument(
-        "--moderation", default=DEFAULT_MODERATION, choices=["auto", "low"],
+        "--moderation", choices=["auto", "low"],
         help="Generations only. Default low. Use `auto` if you want the stricter API-side default.",
     )
     p.add_argument(
@@ -181,7 +192,7 @@ def parse_args() -> argparse.Namespace:
     )
     p.add_argument(
         "--svg-model", dest="svg_model", default=None,
-        help=f"SVG only: text model that authors the SVG. Default {DEFAULT_SVG_MODEL}.",
+        help=f"SVG author. Default {DEFAULT_SVG_MODEL}. Use auto to omit the svg object on projects without author selection.",
     )
     p.add_argument(
         "--svg-effort", dest="svg_effort", default=None, choices=SVG_EFFORTS,
@@ -201,6 +212,32 @@ def parse_args() -> argparse.Namespace:
         help="Optional end-user identifier forwarded to OpenAI for abuse tracking.",
     )
     args = p.parse_args()
+    if args.list_models:
+        print("OpenAI (direct):")
+        for model in OPENAI_MODELS:
+            print(f"  {model}")
+        print("OpenRouter (text to image):")
+        for model, info in openrouter.MODELS.items():
+            print(f"  {model}  ({info.name})")
+        p.exit()
+    if not args.prompt or not args.prompt.strip():
+        p.error("a non-empty -p/--prompt is required")
+    selected = (args.model if args.model is not None else os.environ.get("GPT_IMAGE_MODEL") or DEFAULT_MODEL).strip()
+    args.model = openrouter.ALIASES.get(selected.casefold(), selected)
+    if args.model in openrouter.MODELS:
+        try:
+            args.router_body = openrouter.payload(args)
+        except ValueError as exc:
+            p.error(str(exc))
+        return args
+    if args.aspect_ratio:
+        p.error("--aspect-ratio is for OpenRouter models. Use --size for direct GPT Image calls.")
+    if args.model not in OPENAI_MODELS and not re.fullmatch(
+        r"gpt-image-(?:1(?:\.5|-mini)?|2|2\.5-(?:flare|sunburst))(?:-\d{4}-\d{2}-\d{2})?", args.model
+    ):
+        p.error("unknown model. Check --model or GPT_IMAGE_MODEL against --list-models.")
+    args.quality = args.quality or "high"
+    args.moderation = args.moderation or DEFAULT_MODERATION
     image25 = re.fullmatch(r"gpt-image-2\.5-(?:flare|sunburst)(?:-\d{4}-\d{2}-\d{2})?", args.model) is not None
     image26 = args.model in ("gpt-image-2.6-flare", "gpt-image-2.6-sunburst")
     gif = args.output_format == "gif"
@@ -220,6 +257,10 @@ def parse_args() -> argparse.Namespace:
             p.error("SVG output requires a .svg output filename")
         if args.svg_model is None:
             args.svg_model = DEFAULT_SVG_MODEL
+        if not args.svg_model.strip():
+            p.error("--svg-model requires a model ID or auto")
+        if args.svg_model == "auto" and args.svg_effort:
+            p.error("--svg-effort requires an explicit SVG author, not auto")
     elif args.svg_model is not None or args.svg_effort is not None:
         p.error("--svg-model and --svg-effort require --format svg")
     if gif:
@@ -275,7 +316,7 @@ def _extra_body(args: argparse.Namespace) -> dict[str, Any] | None:
     # Keep compatibility with SDKs whose typed image methods predate the 2.6
     # GIF, SVG and complexity fields.
     svg = None
-    if args.output_format == "svg":
+    if args.output_format == "svg" and args.svg_model != "auto":
         svg = {"model": args.svg_model}
         if args.svg_effort:
             svg["reasoning"] = {"effort": args.svg_effort}
@@ -399,7 +440,39 @@ def main() -> int:
         return animate_main(sys.argv[2:])
     args = parse_args()
 
+    if args.dry_run:
+        if args.model in openrouter.MODELS:
+            settings = {k: v for k, v in args.router_body.items() if k not in ("prompt", "provider", "response_format")}
+            channel = "openrouter"
+        else:
+            settings = _filter_none({
+                "model": args.model, "size": resolve_size(args.size), "quality": args.quality,
+                "output_format": args.output_format or "png", "background": args.background, "n": args.n,
+                "frame_count": args.frame_count, "frame_duration_ms": args.frame_duration_ms,
+                "complexity": args.complexity, "svg_model": args.svg_model, "svg_effort": args.svg_effort,
+            })
+            channel = "openai"
+        print(json.dumps({"channel": channel, "operation": "edit" if args.image else "generate", **settings}))
+        return 0
+
     _load_env_chain()
+    ext = args.output_format or "png"
+    out_path = Path(args.file).expanduser().resolve() if args.file else default_output_path(args.prompt, ext)
+    if args.model in openrouter.MODELS:
+        key = os.environ.get("OPENROUTER_API_KEY")
+        if not key:
+            print("error: OPENROUTER_API_KEY not set for the selected OpenRouter model.", file=sys.stderr)
+            return 2
+        try:
+            raw = openrouter.generate(args.router_body, key)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_bytes(raw)
+        except (openrouter.ImageError, OSError) as exc:
+            print(f"error: OpenRouter {args.model}: {exc}", file=sys.stderr)
+            return 1
+        print(out_path)
+        return 0
+
     if not os.environ.get("OPENAI_API_KEY"):
         print(
             "error: OPENAI_API_KEY not set. Add it to env / .env / ~/.env, or use your host agent's native image tool.",
@@ -407,20 +480,19 @@ def main() -> int:
         )
         return 2
 
-    ext = args.output_format or "png"
-    out_path = Path(args.file).expanduser().resolve() if args.file else default_output_path(args.prompt, ext)
-
     client = OpenAI(max_retries=0)  # No hidden retries of potentially billable generation requests.
 
     try:
         result = call_edit(client, args) if args.image else call_generate(client, args)
     except APIError as e:
-        print(f"error: {type(e).__name__}: {e}", file=sys.stderr)
+        status = getattr(e, "status_code", None)
+        detail = f"HTTP {status}" if status else type(e).__name__
+        print(f"error: OpenAI {args.model}: {detail} ({type(e).__name__})", file=sys.stderr)
         return 1
 
     data = result.data or []
     if not data:
-        print(f"error: no image data in response: {result}", file=sys.stderr)
+        print("error: no image data in OpenAI response", file=sys.stderr)
         return 1
 
     for p in write_outputs(data, out_path, args.n):

@@ -36,6 +36,13 @@ def parse(*flags):
 
 class CliTests(unittest.TestCase):
     def setUp(self):
+        # These legacy OpenAI fixtures must stay offline even when a developer
+        # has a personal model and real credentials in their shell.
+        settings = self.enterContext(patch.dict(os.environ, {}))
+        for key in ("GPT_IMAGE_MODEL", "OPENAI_API_KEY", "OPENROUTER_API_KEY"):
+            settings.pop(key, None)
+        self.enterContext(patch.object(cli.openrouter, "HTTPSConnection",
+                                       side_effect=AssertionError("unexpected external connection")))
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.folder = Path(self.tmp.name)
@@ -228,6 +235,15 @@ class CliTests(unittest.TestCase):
         self.assertNotIn('svg', body)
         self.assertNotIn('complexity', body)
 
+    def test_svg_auto_omits_author_and_edit_complexity_is_serialized(self):
+        cli.call_generate(self.client, parse('--format', 'svg', '--svg-model', 'auto'))
+        body = json.loads(self.requests[-1].content)
+        self.assertNotIn('svg', body)
+        self.assertEqual(body['output_format'], 'svg')
+        cli.call_edit(self.client, parse('-i', str(self.image), '--complexity', 'medium'))
+        body = self.requests[-1].content.decode('latin1')
+        self.assertIn('name="complexity"\r\n\r\nmedium', body)
+
     def test_invalid_svg_and_complexity_settings(self):
         cases = [('--format', 'svg', '--model', 'gpt-image-2.5-flare'),
                  ('--format', 'svg', '--model', 'gpt-image-2'),
@@ -236,6 +252,8 @@ class CliTests(unittest.TestCase):
                  ('--format', 'svg', '--compression', '80'),
                  ('--format', 'svg', '-f', 'wrong.png'),
                  ('--format', 'svg', '--svg-effort', 'huge'),
+                 ('--format', 'svg', '--svg-model', 'auto', '--svg-effort', 'low'),
+                 ('--format', 'svg', '--svg-model', ''),
                  ('--svg-model', 'gpt-6.1-sol'), ('--svg-effort', 'low'),
                  ('--complexity', 'low', '--model', 'gpt-image-2.5-flare'),
                  ('--complexity', 'extreme')]
