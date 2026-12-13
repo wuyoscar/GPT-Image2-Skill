@@ -895,7 +895,7 @@ Exit codes are `0` for success, `1` for service errors or refusals and `2` for i
 > [!CAUTION]
 > Use generated images as references, workflow sketches or style targets for research figures. Prepare and verify the final figure separately before including it in a paper; directly publishing a raw generation can mislead readers.
 
-For editable paper diagrams, [code2fig](https://github.com/wuyoscar/code2fig) offers 36 standalone Python examples. Each script draws a figure and exports SVG, PDF and PNG.
+For editable paper figures, [code2fig](https://github.com/wuyoscar/code2fig) offers two agent skills. Reconstruct a figure from a PDF, or draw a new one with 36 standalone Python templates.
 
 ### 📖 Prompting fundamentals
 
