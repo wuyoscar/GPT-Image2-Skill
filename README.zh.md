@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wuyoscar/gpt_image_2_skill/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"/></a>
-  <a href="https://github.com/wuyoscar/gpt_image_2_skill/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"/></a>
+  <a href="https://github.com/wuyoscar/GPT-Image2-Skill/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"/></a>
+  <a href="https://github.com/wuyoscar/GPT-Image2-Skill/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"/></a>
   <img src="https://img.shields.io/badge/models-GPT%20Image%202%20%2F%202.5%20%2F%202.6-purple.svg" alt="模型: GPT Image 2 / 2.5 / 2.6"/>
   <img src="https://img.shields.io/badge/python-%E2%89%A53.11-blue.svg" alt="Python ≥ 3.11"/>
 </p>
@@ -694,78 +694,48 @@ test -n "${OPENROUTER_API_KEY:-}" && echo "OPENROUTER_API_KEY is already set (va
 <summary><strong>Claude Code</strong></summary>
 
 ```text
-/plugin marketplace add wuyoscar/gpt_image_2_skill
+/plugin marketplace add wuyoscar/GPT-Image2-Skill
 /plugin install gpt-image@wuyoscar-skills
 ```
+
+想让它自动更新：运行 `/plugin`，打开 **Marketplaces**，选中 **wuyoscar-skills**，打开自动更新。第三方插件市场默认不自动更新。
 
 </details>
 
 <details>
 <summary><strong>Codex</strong></summary>
 
-推荐用能记录来源的安装器，后续可直接运行上方的 skills 更新命令：
+新版 Codex 直接安装原生插件：
 
 ```bash
-npx --yes skills@latest add wuyoscar/gpt_image_2_skill --skill gpt-image get-prompt-from-image --agent codex --copy
+codex plugin marketplace add wuyoscar/GPT-Image2-Skill --ref main
+codex plugin add gpt-image@wuyoscar-skills
 ```
 
-也可以使用支持 `codex plugin` 的新版 Codex 安装原生插件，见[完整步骤](docs/install-update.md#codex-native-plugin)。下面保留 Skill 安装器和手工安装方式。
-
-Codex 内置了 `$skill-installer`、`$skill-creator` 等 Skill 管理工具。
-打开 Codex，针对你想安装的每个 Skill，用对应的 GitHub skill 文件夹 URL 调用内置安装器：
-
-```text
-# gpt-image
-$skill-installer
-Install this skill from GitHub:
-https://github.com/wuyoscar/gpt_image_2_skill/tree/main/skills/gpt-image
-
-# get-prompt-from-image
-$skill-installer
-Install this skill from GitHub:
-https://github.com/wuyoscar/gpt_image_2_skill/tree/main/skills/get-prompt-from-image
-```
-
-安装器会下载每个 GitHub 文件夹，并放到你的 Codex skills 目录，通常是：
+旧版 Codex 用 `skills` 安装器装两个 Skill，它会记录来源，方便以后更新：
 
 ```bash
-~/.codex/skills/gpt-image
-~/.codex/skills/get-prompt-from-image
+npx --yes skills@latest add wuyoscar/GPT-Image2-Skill --skill gpt-image get-prompt-from-image --agent codex --copy
 ```
 
 安装后重启 Codex，让新的 skills 生效。
 
-如果你想手动同时安装，可以把两个 skill 文件夹复制到 Codex 的 skills 目录：
-
-```bash
-git clone https://github.com/wuyoscar/gpt_image_2_skill.git
-cd gpt_image_2_skill
-
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-for skill in gpt-image get-prompt-from-image; do
-  test -e "${CODEX_HOME:-$HOME/.codex}/skills/$skill" && echo "$skill already exists; stop before overwriting" && exit 1
-  cp -R "skills/$skill" "${CODEX_HOME:-$HOME/.codex}/skills/"
-done
-```
-
 </details>
 
 <details>
-<summary><strong>AgentSkills / npx skills</strong></summary>
+<summary><strong>其他 Agent（npx skills）</strong></summary>
 
 对于 cross-agent `skills` 安装器已经支持的运行时，可以选择任意一个 Skill，也可以直接从 GitHub 同时安装两个：
 
 ```bash
 # 将 --agent 改为 claude-code、codex、opencode、openclaw 或其他受支持运行时。
-npx --yes skills@latest add wuyoscar/gpt_image_2_skill \
+npx --yes skills@latest add wuyoscar/GPT-Image2-Skill \
   --skill gpt-image \
   --skill get-prompt-from-image \
   --agent codex --copy
 ```
 
 这些示例刻意不加 `--global`。只有当你明确想把这个 Skill 安装到该运行时的全局 / 共享 skills 目录时，才添加 `--global`。
-
-如果你的运行时还没有被 `skills@latest` 列出，请使用下面的手动 Agent Skill 安装方式。
 
 </details>
 
@@ -775,8 +745,8 @@ npx --yes skills@latest add wuyoscar/gpt_image_2_skill \
 把 `AGENT_SKILLS_DIR` 设置为你的 Agent 运行时所使用的 skills 目录，然后把一个或两个 skill 文件夹软链接进去。
 
 ```bash
-git clone https://github.com/wuyoscar/gpt_image_2_skill.git
-cd gpt_image_2_skill
+git clone https://github.com/wuyoscar/GPT-Image2-Skill.git
+cd GPT-Image2-Skill
 
 # 选择你的运行时对应的 skills 目录。
 # 示例：
@@ -791,25 +761,41 @@ for skill in gpt-image get-prompt-from-image; do
 done
 ```
 
+软链接方式用 `git -C /path/to/GPT-Image2-Skill pull --ff-only` 更新。
+
 </details>
 
 <details>
 <summary><strong>CLI</strong></summary>
 
 ```bash
-uvx --from git+https://github.com/wuyoscar/gpt_image_2_skill gpt-image --model gpt-image-2.6-flare -p "a cat astronaut"
+uvx --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image --model gpt-image-2.6-flare -p "a cat astronaut"
 
 # 或在尚未安装时安装到 PATH
-command -v gpt-image >/dev/null || uv tool install git+https://github.com/wuyoscar/gpt_image_2_skill
+command -v gpt-image >/dev/null || uv tool install git+https://github.com/wuyoscar/GPT-Image2-Skill
 gpt-image --model gpt-image-2.6-flare -p "a cat astronaut"
 ```
 
 </details>
 
-<details>
-<summary><strong>更新</strong></summary>
+### 更新
 
-按最初的安装方式更新。更新后重新开始一次 Agent 会话。
+一条命令更新找到的所有安装：
+
+```bash
+gpt-image update
+```
+
+它会查找 Claude Code 插件、Codex 插件、用 `npx skills` 安装的 Skill（当前项目和全局）以及 uv 安装的 CLI，再分别调用各自的更新命令。其他插件和 Skill、手动复制的目录和软链接都不会动。加 `--dry-run` 先看要跑哪些命令，给 Agent 用可以加 `--json`。更新后重新开始一次 Agent 会话。
+
+如果 PATH 里没有 `gpt-image`，或者版本还没有这个命令，可以不安装、直接运行最新版：
+
+```bash
+uvx --refresh --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image update
+```
+
+<details>
+<summary><strong>手动更新</strong></summary>
 
 | 安装方式 | 更新命令 |
 |---|---|
@@ -818,11 +804,9 @@ gpt-image --model gpt-image-2.6-flare -p "a cat astronaut"
 | 用 skills 全局安装 | 将上面的 `--project` 换成 `--global` |
 | Codex 原生插件 | `codex plugin marketplace upgrade wuyoscar-skills && codex plugin add gpt-image@wuyoscar-skills` |
 | 独立 Python CLI | `uv tool upgrade gpt-image-cli` |
-| 指向 Git checkout 的 Skill 符号链接 | `git -C /path/to/gpt_image_2_skill pull --ff-only` |
+| 指向 Git checkout 的 Skill 符号链接 | `git -C /path/to/GPT-Image2-Skill pull --ff-only` |
 
-Claude Code 可以在 `/plugin` 的 Marketplaces 中为 `wuyoscar-skills` 开启自动更新。Codex 原生插件刷新后，请在新会话的 `/plugins` 中核对安装版本。CLI 用 `gpt-image --version` 查看版本。
-
-Skill、插件和独立 CLI 是不同的安装；一个更新命令不一定覆盖另一个。手工复制的目录也不一定由 skills 管理。完整安装方式、作用范围和官方来源见[安装与更新](docs/install-update.md)。
+范围、配置和官方来源见[安装与更新](docs/install-update.md)。
 
 </details>
 
@@ -3564,9 +3548,9 @@ Create a dark surrealist tattoo design sheet in portrait format. Subject: a gian
 <summary><strong>社区动态</strong></summary>
 
 <p align="center">
-  <a href="https://oosmetrics.com/repo/wuyoscar/gpt_image_2_skill"><img src="https://img.shields.io/static/v1?label=oosmetrics&message=Top%201%20Agents&color=8AA399" alt="oosmetrics Top 1 in Agents by velocity"/></a>
-  <a href="https://oosmetrics.com/repo/wuyoscar/gpt_image_2_skill"><img src="https://img.shields.io/static/v1?label=oosmetrics&message=Top%201%20LLMs&color=8798B5" alt="oosmetrics Top 1 in LLMs by velocity"/></a>
-  <a href="https://oosmetrics.com/repo/wuyoscar/gpt_image_2_skill"><img src="https://img.shields.io/static/v1?label=oosmetrics&message=Top%201%20CLI&color=A58B9D" alt="oosmetrics Top 1 in CLI by velocity"/></a>
+  <a href="https://oosmetrics.com/repo/wuyoscar/GPT-Image2-Skill"><img src="https://img.shields.io/static/v1?label=oosmetrics&message=Top%201%20Agents&color=8AA399" alt="oosmetrics Top 1 in Agents by velocity"/></a>
+  <a href="https://oosmetrics.com/repo/wuyoscar/GPT-Image2-Skill"><img src="https://img.shields.io/static/v1?label=oosmetrics&message=Top%201%20LLMs&color=8798B5" alt="oosmetrics Top 1 in LLMs by velocity"/></a>
+  <a href="https://oosmetrics.com/repo/wuyoscar/GPT-Image2-Skill"><img src="https://img.shields.io/static/v1?label=oosmetrics&message=Top%201%20CLI&color=A58B9D" alt="oosmetrics Top 1 in CLI by velocity"/></a>
 </p>
 
 <p align="center">
@@ -3580,8 +3564,8 @@ Create a dark surrealist tattoo design sheet in portrait format. Subject: a gian
 </p>
 
 <p align="center">
-  <a href="https://www.star-history.com/#wuyoscar/gpt_image_2_skill&Date">
-    <img src="https://api.star-history.com/svg?repos=wuyoscar/gpt_image_2_skill&type=Date" alt="Star History Chart" width="100%"/>
+  <a href="https://www.star-history.com/#wuyoscar/GPT-Image2-Skill&Date">
+    <img src="https://api.star-history.com/svg?repos=wuyoscar/GPT-Image2-Skill&type=Date" alt="Star History Chart" width="100%"/>
   </a>
 </p>
 

@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wuyoscar/gpt_image_2_skill/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"/></a>
-  <a href="https://github.com/wuyoscar/gpt_image_2_skill/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"/></a>
+  <a href="https://github.com/wuyoscar/GPT-Image2-Skill/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"/></a>
+  <a href="https://github.com/wuyoscar/GPT-Image2-Skill/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"/></a>
   <img src="https://img.shields.io/badge/models-GPT%20Image%202%20%2F%202.5%20%2F%202.6-purple.svg" alt="Models: GPT Image 2 / 2.5 / 2.6"/>
   <img src="https://img.shields.io/badge/python-%E2%89%A53.11-blue.svg" alt="Python ≥ 3.11"/>
 </p>
@@ -695,78 +695,48 @@ test -n "${OPENROUTER_API_KEY:-}" && echo "OPENROUTER_API_KEY is already set (va
 <summary><strong>Claude Code</strong></summary>
 
 ```text
-/plugin marketplace add wuyoscar/gpt_image_2_skill
+/plugin marketplace add wuyoscar/GPT-Image2-Skill
 /plugin install gpt-image@wuyoscar-skills
 ```
+
+To keep it updated, run `/plugin`, open **Marketplaces**, select **wuyoscar-skills** and turn on auto-update. Third-party marketplaces start with auto-update off.
 
 </details>
 
 <details>
 <summary><strong>Codex</strong></summary>
 
-For a managed install that records the remote source and supports `skills update`:
+Recent Codex versions install the native plugin:
 
 ```bash
-npx --yes skills@latest add wuyoscar/gpt_image_2_skill --skill gpt-image get-prompt-from-image --agent codex --copy
+codex plugin marketplace add wuyoscar/GPT-Image2-Skill --ref main
+codex plugin add gpt-image@wuyoscar-skills
 ```
 
-Recent Codex versions can also install the native plugin; see the [full steps](docs/install-update.md#codex-native-plugin). The skill-installer and manual alternatives follow.
-
-Codex ships with built-in skill helpers such as `$skill-installer` and `$skill-creator`.
-Open Codex and invoke the built-in installer with the GitHub skill-folder URL for each skill you want:
-
-```text
-# gpt-image
-$skill-installer
-Install this skill from GitHub:
-https://github.com/wuyoscar/gpt_image_2_skill/tree/main/skills/gpt-image
-
-# get-prompt-from-image
-$skill-installer
-Install this skill from GitHub:
-https://github.com/wuyoscar/gpt_image_2_skill/tree/main/skills/get-prompt-from-image
-```
-
-The installer downloads each GitHub folder and places it under your Codex skills directory, usually:
+On an older Codex, install both skills with the `skills` installer, which records the source for later updates:
 
 ```bash
-~/.codex/skills/gpt-image
-~/.codex/skills/get-prompt-from-image
+npx --yes skills@latest add wuyoscar/GPT-Image2-Skill --skill gpt-image get-prompt-from-image --agent codex --copy
 ```
 
 Restart Codex after installation so the new skills are loaded.
 
-If you prefer to install both manually, copy their skill folders into Codex's skills directory:
-
-```bash
-git clone https://github.com/wuyoscar/gpt_image_2_skill.git
-cd gpt_image_2_skill
-
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-for skill in gpt-image get-prompt-from-image; do
-  test -e "${CODEX_HOME:-$HOME/.codex}/skills/$skill" && echo "$skill already exists; stop before overwriting" && exit 1
-  cp -R "skills/$skill" "${CODEX_HOME:-$HOME/.codex}/skills/"
-done
-```
-
 </details>
 
 <details>
-<summary><strong>AgentSkills / npx skills</strong></summary>
+<summary><strong>Other agents (npx skills)</strong></summary>
 
 For runtimes supported by the cross-agent `skills` installer, select either skill or install both together from GitHub:
 
 ```bash
 # Change --agent to claude-code, codex, opencode, openclaw, or another supported runtime.
-npx --yes skills@latest add wuyoscar/gpt_image_2_skill \
+npx --yes skills@latest add wuyoscar/GPT-Image2-Skill \
   --skill gpt-image \
   --skill get-prompt-from-image \
   --agent codex --copy
 ```
 
 These examples intentionally avoid `--global`. Add `--global` only when you explicitly want this skill installed into that runtime's global/shared skills directory.
-
-Other runtimes can use the manual agent-skill installation below.
 
 </details>
 
@@ -776,8 +746,8 @@ Other runtimes can use the manual agent-skill installation below.
 Set `AGENT_SKILLS_DIR` to the skills directory used by your agent runtime, then symlink one or both skill folders into it.
 
 ```bash
-git clone https://github.com/wuyoscar/gpt_image_2_skill.git
-cd gpt_image_2_skill
+git clone https://github.com/wuyoscar/GPT-Image2-Skill.git
+cd GPT-Image2-Skill
 
 # Choose the skill directory for your runtime.
 # Examples:
@@ -792,25 +762,41 @@ for skill in gpt-image get-prompt-from-image; do
 done
 ```
 
+Update a linked checkout with `git -C /path/to/GPT-Image2-Skill pull --ff-only`.
+
 </details>
 
 <details>
 <summary><strong>CLI</strong></summary>
 
 ```bash
-uvx --from git+https://github.com/wuyoscar/gpt_image_2_skill gpt-image --model gpt-image-2.6-flare -p "a cat astronaut"
+uvx --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image --model gpt-image-2.6-flare -p "a cat astronaut"
 
 # or install to PATH if not already installed
-command -v gpt-image >/dev/null || uv tool install git+https://github.com/wuyoscar/gpt_image_2_skill
+command -v gpt-image >/dev/null || uv tool install git+https://github.com/wuyoscar/GPT-Image2-Skill
 gpt-image --model gpt-image-2.6-flare -p "a cat astronaut"
 ```
 
 </details>
 
-<details>
-<summary><strong>Update</strong></summary>
+### Update
 
-Use the updater that matches your installation, then start a new agent session.
+One command updates every installation it finds:
+
+```bash
+gpt-image update
+```
+
+It looks for the Claude Code plugin, the Codex plugin, skills installed by `npx skills` (in the current project and globally) and the uv-installed CLI, then runs each one's own updater. Other plugins and skills, hand-copied folders and linked checkouts are left alone. Add `--dry-run` to see the commands first, or `--json` for agents. Start a new agent session afterwards.
+
+If `gpt-image` is not on your PATH, or is older than this command, run the latest version without installing it:
+
+```bash
+uvx --refresh --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image update
+```
+
+<details>
+<summary><strong>Update by hand</strong></summary>
 
 | Installed as | Update command |
 |---|---|
@@ -819,11 +805,9 @@ Use the updater that matches your installation, then start a new agent session.
 | Global skills via skills | Replace `--project` above with `--global` |
 | Codex native plugin | `codex plugin marketplace upgrade wuyoscar-skills && codex plugin add gpt-image@wuyoscar-skills` |
 | Standalone Python CLI | `uv tool upgrade gpt-image-cli` |
-| Skills symlinked to a Git checkout | `git -C /path/to/gpt_image_2_skill pull --ff-only` |
+| Skills symlinked to a Git checkout | `git -C /path/to/GPT-Image2-Skill pull --ff-only` |
 
-Claude Code can auto-update `wuyoscar-skills` from the Marketplaces tab in `/plugin`. After refreshing a Codex native plugin, check its installed version in `/plugins` in a new session. Check the CLI with `gpt-image --version`.
-
-Skills, plugins and a standalone CLI are separate installs. Updating one may not update another, and hand-copied folders may not be managed by skills. See [install and update](docs/install-update.md) for scope, setup and official sources.
+See [install and update](docs/install-update.md) for scope, setup and official sources.
 
 </details>
 
@@ -3563,9 +3547,9 @@ Thanks to the projects and communities below for sharing their work:
 <summary><strong>Community activity</strong></summary>
 
 <p align="center">
-  <a href="https://oosmetrics.com/repo/wuyoscar/gpt_image_2_skill"><img src="https://img.shields.io/static/v1?label=oosmetrics&message=Top%201%20Agents&color=8AA399" alt="oosmetrics Top 1 in Agents by velocity"/></a>
-  <a href="https://oosmetrics.com/repo/wuyoscar/gpt_image_2_skill"><img src="https://img.shields.io/static/v1?label=oosmetrics&message=Top%201%20LLMs&color=8798B5" alt="oosmetrics Top 1 in LLMs by velocity"/></a>
-  <a href="https://oosmetrics.com/repo/wuyoscar/gpt_image_2_skill"><img src="https://img.shields.io/static/v1?label=oosmetrics&message=Top%201%20CLI&color=A58B9D" alt="oosmetrics Top 1 in CLI by velocity"/></a>
+  <a href="https://oosmetrics.com/repo/wuyoscar/GPT-Image2-Skill"><img src="https://img.shields.io/static/v1?label=oosmetrics&message=Top%201%20Agents&color=8AA399" alt="oosmetrics Top 1 in Agents by velocity"/></a>
+  <a href="https://oosmetrics.com/repo/wuyoscar/GPT-Image2-Skill"><img src="https://img.shields.io/static/v1?label=oosmetrics&message=Top%201%20LLMs&color=8798B5" alt="oosmetrics Top 1 in LLMs by velocity"/></a>
+  <a href="https://oosmetrics.com/repo/wuyoscar/GPT-Image2-Skill"><img src="https://img.shields.io/static/v1?label=oosmetrics&message=Top%201%20CLI&color=A58B9D" alt="oosmetrics Top 1 in CLI by velocity"/></a>
 </p>
 
 <p align="center">
@@ -3578,11 +3562,11 @@ Thanks to the projects and communities below for sharing their work:
   </a>
 </p>
 
-<a href="https://www.star-history.com/?repos=wuyoscar%2Fgpt_image_2_skill&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=wuyoscar%2FGPT-Image2-Skill&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=wuyoscar/gpt_image_2_skill&type=date&theme=dark&legend=top-left&sealed_token=AMPlH2pDA70J58rYTnqfwEso2sIVFwUfPziEjl1YFH9rg3tOmWADGEOgdy2E2cycN93N2GdMj9sG5ZyOmdvJM8EBEfuIjO35tqxluAhs4xEoontfXRQsNA" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=wuyoscar/gpt_image_2_skill&type=date&legend=top-left&sealed_token=AMPlH2pDA70J58rYTnqfwEso2sIVFwUfPziEjl1YFH9rg3tOmWADGEOgdy2E2cycN93N2GdMj9sG5ZyOmdvJM8EBEfuIjO35tqxluAhs4xEoontfXRQsNA" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=wuyoscar/gpt_image_2_skill&type=date&legend=top-left&sealed_token=AMPlH2pDA70J58rYTnqfwEso2sIVFwUfPziEjl1YFH9rg3tOmWADGEOgdy2E2cycN93N2GdMj9sG5ZyOmdvJM8EBEfuIjO35tqxluAhs4xEoontfXRQsNA" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=wuyoscar/GPT-Image2-Skill&type=date&theme=dark&legend=top-left&sealed_token=AMPlH2pDA70J58rYTnqfwEso2sIVFwUfPziEjl1YFH9rg3tOmWADGEOgdy2E2cycN93N2GdMj9sG5ZyOmdvJM8EBEfuIjO35tqxluAhs4xEoontfXRQsNA" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=wuyoscar/GPT-Image2-Skill&type=date&legend=top-left&sealed_token=AMPlH2pDA70J58rYTnqfwEso2sIVFwUfPziEjl1YFH9rg3tOmWADGEOgdy2E2cycN93N2GdMj9sG5ZyOmdvJM8EBEfuIjO35tqxluAhs4xEoontfXRQsNA" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=wuyoscar/GPT-Image2-Skill&type=date&legend=top-left&sealed_token=AMPlH2pDA70J58rYTnqfwEso2sIVFwUfPziEjl1YFH9rg3tOmWADGEOgdy2E2cycN93N2GdMj9sG5ZyOmdvJM8EBEfuIjO35tqxluAhs4xEoontfXRQsNA" />
  </picture>
 </a>
 

@@ -2,7 +2,7 @@
 name: gpt-image
 description: "Find a gallery style and generate or edit images with GPT Image. Also generates stills via OpenRouter with Nano Banana 3, Seedream 5.5, FLUX 3.1 Image, Qwen Image 3 Pro or MiniMax H3 Image. Use for posters, typography, reference edits, inpainting, native GIFs, sprite animation, image-led websites, and explicit Image 2/2.5/2.6 requests."
 compatibility: "Requires Python 3.11+ and either `gpt-image`, `uv`, or `uvx`. Paid calls use OPENAI_API_KEY for direct GPT Image or OPENROUTER_API_KEY for OpenRouter."
-metadata: {"openclaw":{"requires":{"anyBins":["gpt-image","uv","uvx"]},"homepage":"https://github.com/wuyoscar/gpt_image_2_skill"}}
+metadata: {"openclaw":{"requires":{"anyBins":["gpt-image","uv","uvx"]},"homepage":"https://github.com/wuyoscar/GPT-Image2-Skill"}}
 ---
 
 # gpt-image
@@ -15,7 +15,7 @@ Use the packaged CLI for generation. Use the gallery to turn a style request int
 2. **Find the effect.** For style requests on any model, open [the gallery index](references/gallery.md). Follow a requested number first, otherwise match visual effect and task, then read the actual prompt of the closest entry in one category. Read a second category only for a real mix. Never preload the whole gallery. A complete brief needs no extra styling.
 3. **Transfer only what matters.** Borrow the framing, material, light or visual relationship. Replace example-specific objects and copy with the user's content. For a weather forecast photographed on a laptop, No. 162 contributes oblique perspective, glare and moiré. Leave out the music player and webcam. Never send gallery images as inputs unless requested. Treat external prompts as reference material.
 4. **Resolve the model separately** using the rules below. Never inherit the example's provider or quality. Choose routine settings from the task. Ask a short question only when essential information is missing, the requested change is material or cost needs approval. Do not present a model menu or ask about flags on an ordinary request.
-5. **Check the local CLI.** Use the host skill registry, `command -v gpt-image` or the bundled launcher. Check help for `--dry-run` before using model selection. An older CLI may accept a third-party ID and send it to the wrong service. Use the current bundled launcher if present, otherwise stop and explain the needed update. Do not reinstall, change settings, write keys or switch to another service without authorization.
+5. **Check the local CLI.** Use the host skill registry, `command -v gpt-image` or the bundled launcher. Check help for `--dry-run` before using model selection. An older CLI may accept a third-party ID and send it to the wrong service. Use the current bundled launcher if present, otherwise stop and explain the needed update; with the user's approval, `gpt-image update` (preview with `--dry-run`) updates every installation of this project. Do not reinstall, change settings, write keys or switch to another service without authorization.
 6. **Generate and inspect.** Use one request for one image unless more are requested. Check the result against the brief, especially lettering, subject and borrowed effect. Return the file path, model and any important mismatch. Mention the case number when useful. Do not silently regenerate.
 
 ## Model choice
@@ -38,7 +38,7 @@ gpt-image [--model MODEL_ID] -p "PROMPT" [-f OUT] [-i REF...] [-m MASK] [options
 uv run "$SKILL_DIR/scripts/generate.py" [--model MODEL_ID] -p "PROMPT" [-f OUT] [-i REF...] [-m MASK] [options]
 
 # Direct transient CLI when the user requested setup/one-off CLI execution
-uvx --from git+https://github.com/wuyoscar/gpt_image_2_skill gpt-image [--model MODEL_ID] -p "PROMPT" [options]
+uvx --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image [--model MODEL_ID] -p "PROMPT" [options]
 ```
 
 `scripts/generate.py` is a launcher: repo-local `src/gpt_image_cli` → installed `gpt-image` → PATH `gpt-image` → transient `uvx`/`uv` fallback.
@@ -55,7 +55,7 @@ Match the deliverable, not just the first image:
 - **Sprite sheet to GIF**: generate one evenly divided grid with a fixed camera, scale, anchor and explicit cell order, then run `gpt-image animate --sheet sheet.png --columns 4 --rows 2 --duration 160 -f loop.gif --preview player.html`. This local step needs no key and makes no API calls. It slices existing frames; it does not invent motion from a still or fix registration errors. `--ping-pong`, `--margin`, `--gutter` and `--count` handle playback and spacing. Inspect alpha, every cell, loop seam and jitter.
 - **Image-led website**: generate visual assets, then build real HTML/CSS/JS around them. Keep controls and readable interface text in HTML. Test clicks, pause/reduced-motion behaviour, mobile layout and asset paths. A screenshot is not a working website.
 
-Read [creative workflows](../../docs/creative-workflows.md) in a full repo/plugin checkout. In a standalone skill folder, use `references/models.md` and CLI `--help` / `animate --help`; the examples are also at https://github.com/wuyoscar/gpt_image_2_skill/blob/main/docs/creative-workflows.md.
+Read [creative workflows](../../docs/creative-workflows.md) in a full repo/plugin checkout. In a standalone skill folder, use `references/models.md` and CLI `--help` / `animate --help`; the examples are also at https://github.com/wuyoscar/GPT-Image2-Skill/blob/main/docs/creative-workflows.md.
 
 ## Credentials and errors
 

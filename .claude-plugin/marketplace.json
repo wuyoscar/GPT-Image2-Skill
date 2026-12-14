@@ -9,7 +9,7 @@
       "name": "gpt-image",
       "source": "./",
       "description": "Browse style references, generate images with GPT Image or OpenRouter, edit with GPT Image and animate sprite sheets locally.",
-      "homepage": "https://github.com/wuyoscar/gpt_image_2_skill",
+      "homepage": "https://github.com/wuyoscar/GPT-Image2-Skill",
       "keywords": [
         "gpt-image-2",
         "openai",

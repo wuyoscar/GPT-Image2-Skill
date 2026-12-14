@@ -46,9 +46,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/wuyoscar/gpt_image_2_skill"
-Repository = "https://github.com/wuyoscar/gpt_image_2_skill"
-Issues = "https://github.com/wuyoscar/gpt_image_2_skill/issues"
+Homepage = "https://github.com/wuyoscar/GPT-Image2-Skill"
+Repository = "https://github.com/wuyoscar/GPT-Image2-Skill"
+Issues = "https://github.com/wuyoscar/GPT-Image2-Skill/issues"
 
 [project.scripts]
 gpt-image = "gpt_image_cli.cli:main"
