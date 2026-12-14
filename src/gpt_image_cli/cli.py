@@ -127,7 +127,8 @@ def parse_args() -> argparse.Namespace:
         prog="gpt-image",
         description="Use GPT Image directly (OPENAI_API_KEY) or generate stills with OpenRouter (OPENROUTER_API_KEY).",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="Local animation: gpt-image animate --help (sprite sheet to GIF and HTML preview).",
+        epilog="Local animation: gpt-image animate --help (sprite sheet to GIF and HTML preview). "
+               "Update every installation: gpt-image update --help.",
     )
     from importlib.metadata import PackageNotFoundError, version
     try:
@@ -438,6 +439,12 @@ def main() -> int:
         else:  # Also support running this PEP 723 script directly.
             from animation import main as animate_main
         return animate_main(sys.argv[2:])
+    if sys.argv[1:2] == ["update"]:
+        if __package__:
+            from .updater import main as update_main
+        else:
+            from updater import main as update_main
+        return update_main(sys.argv[2:])
     args = parse_args()
 
     if args.dry_run:

@@ -20,7 +20,26 @@ records. Do not print environment variables, API keys, or credential files.
 
 ## 2. Update an existing installation
 
-Run only the commands matching the installations found above:
+`gpt-image update` finds the Claude Code plugin, the Codex plugin, skills installed
+by `skills` (current project and global) and the uv-installed CLI, then runs only
+their own updaters. Preview first, then run it:
+
+```bash
+gpt-image update --dry-run --json
+gpt-image update --json
+```
+
+If `gpt-image` is missing or reports no `update` command, run the latest release
+without installing it:
+
+```bash
+uvx --refresh --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image update --dry-run --json
+uvx --refresh --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image update --json
+```
+
+Read `ok`, each install's `status` and `errors`, and pass `next_steps` to the user.
+It does not touch hand-copied folders or linked checkouts. If it finds nothing you
+expected, or one updater fails, use the matching command below:
 
 ```bash
 # Claude Code plugin

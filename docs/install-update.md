@@ -3,7 +3,19 @@
 To let a coding agent handle detection, installation and verification, give it
 [the agent installation guide](install.md). The commands below explain each route.
 
-Use the updater that matches the original installation. Plugin files, standalone
+## One command
+
+```bash
+gpt-image update            # or: uvx --refresh --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image update
+```
+
+It detects the Claude Code plugin, the Codex plugin, skills installed by `skills`
+(project and global lock files) and the uv-installed CLI, and runs each one's own
+updater from the sections below. `--dry-run` prints the commands without running
+them; `--json` prints one object for agents. Hand-copied folders and linked
+checkouts are not detected and stay as they are.
+
+Otherwise, use the updater that matches the original installation. Plugin files, standalone
 skills and the Python CLI are separate installs; updating one does not necessarily
 update the others. Start a new agent session after updating its instructions.
 
@@ -12,7 +24,7 @@ update the others. Start a new agent session after updating its instructions.
 Install once inside Claude Code:
 
 ```text
-/plugin marketplace add wuyoscar/gpt_image_2_skill
+/plugin marketplace add wuyoscar/GPT-Image2-Skill
 /plugin install gpt-image@wuyoscar-skills
 ```
 
@@ -36,7 +48,7 @@ The `skills` installer records the remote source so it can pull updates later.
 The current installer requires Node.js 22.20 or later. For a project-local Codex install:
 
 ```bash
-npx --yes skills@latest add wuyoscar/gpt_image_2_skill --skill gpt-image get-prompt-from-image --agent codex --copy
+npx --yes skills@latest add wuyoscar/GPT-Image2-Skill --skill gpt-image get-prompt-from-image --agent codex --copy
 ```
 
 Update only these two skills:
@@ -61,7 +73,7 @@ compatibility manifest and a repo marketplace at `.agents/plugins/marketplace.js
 On a Codex version with `codex plugin` support:
 
 ```bash
-codex plugin marketplace add wuyoscar/gpt_image_2_skill --ref main
+codex plugin marketplace add wuyoscar/GPT-Image2-Skill --ref main
 codex plugin add gpt-image@wuyoscar-skills
 ```
 
@@ -94,7 +106,7 @@ CLI, including the local animation tool; it does not update separately copied sk
 folders. For a one-off run that refreshes the cached Git source:
 
 ```bash
-uvx --refresh --from git+https://github.com/wuyoscar/gpt_image_2_skill gpt-image --help
+uvx --refresh --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image --help
 ```
 
 ## Linked checkout
@@ -103,7 +115,7 @@ If the runtime's skills are symlinks to a clean repository checkout, update the
 checkout and keep using those same links:
 
 ```bash
-git -C /path/to/gpt_image_2_skill pull --ff-only
+git -C /path/to/GPT-Image2-Skill pull --ff-only
 ```
 
 Resolve local edits before updating. Do not use a hard reset or overwrite a
