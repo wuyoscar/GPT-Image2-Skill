@@ -894,6 +894,8 @@ result = client.images.generate(
 > [!CAUTION]
 > 科研配图可以用生成图作为参考、workflow sketch 或风格样稿。正式放入论文前，请另行制作并核验最终图示；直接采用未经处理的生成图容易误导读者。
 
+需要可编辑的论文框架图？[code2fig](https://github.com/wuyoscar/code2fig) 提供两个技能。可以从论文 PDF 复刻原图，也可以参考 36 个独立的 Python 模板画新图。
+
 ### 📖 提示词基础
 
 <details>
