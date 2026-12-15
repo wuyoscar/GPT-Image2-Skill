@@ -48,15 +48,17 @@
   </tr>
 </table>
 
-用 `gpt-image` 生图、改图，或把参考图交给 `get-prompt-from-image` 提取提示词。模型可以点名，也可以省略。Agent 会从[提示词图库](skills/gpt-image/references/gallery.md)里找合适的例子，把画法用到你的主题上。
+用 `gpt-image` 生图、改图，或把参考图交给 `get-prompt-from-image` 反推提示词。模型可以指定，也可以不写。Agent 会从[提示词图库](skills/gpt-image/references/gallery.md)里挑个合适的例子，照它的画风来画。
 
 > 用 Seedream 5.5 画一张墨尔本电车旅行海报，像上世纪五十年代的丝网印刷品。标题只写「MELBOURNE」。
 
 <a id="december-samples"></a>
 
-## 十二月精选 · 12 个可以直接试的提示词
+## 十二月精选 · 12 条提示词
 
-我们把 X 上的创意改写成可换主题的提示词，逐张生成、检查。前十张通过 OpenRouter 生成，最后两张直连 OpenAI。点击图片可看 PNG 原图。[查看实测记录和全部 18 个新案例](docs/december-samples.md)。
+我们把 X 上公开分享的创意改写成提示词，纯文字生图，逐张看过。同一套提示词换着模型跑：前十张走 OpenRouter，后两张直连 OpenAI。点图看 PNG 原图，[实测记录和全部 18 个新案例](docs/december-samples.md)在这里。
+
+要跑哪个例子，就把它的提示词赋给 `PROMPT`。每跑一条命令都是一次付费请求。
 
 ### 海报 · 轮廓与字形
 
@@ -83,8 +85,6 @@
 
 <details>
 <summary><strong>完整提示词与命令 · 174 / 175 / 176 / 177</strong></summary>
-
-把想试的提示词赋给变量 `PROMPT`。执行对应命令会产生 API 费用。
 
 **A · 三色墨尔本** · [No. 174](skills/gpt-image/references/gallery-typography-and-posters.md#no-174--melbourne-in-three-inks)
 
@@ -156,8 +156,6 @@ gpt-image --model qwen/qwen-image-3-pro --size 1k --aspect-ratio 3:4 --format pn
 <details>
 <summary><strong>完整提示词与命令 · 180 / 181 / 186 / 187</strong></summary>
 
-把想试的提示词赋给变量 `PROMPT`。执行对应命令会产生 API 费用。
-
 **A · 给罗勒浇雨的水壶** · [No. 180](skills/gpt-image/references/gallery-illustration.md#no-180--a-kettle-waters-the-basil)
 
 ```text
@@ -218,8 +216,6 @@ gpt-image --model minimax/minimax-h3-image --size 1k --aspect-ratio 4:3 --format
 <details>
 <summary><strong>完整提示词与命令 · 188 / 191</strong></summary>
 
-把想试的提示词赋给变量 `PROMPT`。执行对应命令会产生 API 费用。
-
 **A · 樱桃罐九格分镜** · [No. 188](skills/gpt-image/references/gallery-brand-systems-and-identity.md#no-188--nine-shots-of-one-cherry-can)
 
 ```text
@@ -260,8 +256,6 @@ gpt-image --model qwen/qwen-image-3-pro --size 1k --aspect-ratio 1:1 --format pn
 <details>
 <summary><strong>完整提示词与命令 · 178 / 179</strong></summary>
 
-把想试的提示词赋给变量 `PROMPT`。执行对应命令会产生 API 费用。
-
 **A · 潮汐来信** · [No. 178](skills/gpt-image/references/gallery-typography-and-posters.md#no-178--letters-from-the-tide)
 
 ```text
@@ -286,9 +280,9 @@ gpt-image --model gpt-image-2.6-flare --size 1024x1536 --quality medium --modera
 
 <a id="style-examples"></a>
 
-## 两种借用风格的方法
+## 两种用法 · 借画风，借构图
 
-想画栈桥上的小狐狸，可以借 A 的墨线和水面倒影。想把家乡车站做成图标，可以借 B 的上下构图和轮廓提炼方法。
+想画栈桥上的小狐狸，可以学 A 的墨线和水面倒影。想给家乡车站做个图标，可以学 B 的上下构图和轮廓简化。
 
 <table>
   <tr>
@@ -306,7 +300,7 @@ gpt-image --model gpt-image-2.6-flare --size 1024x1536 --quality medium --modera
 <details>
 <summary><strong>展开完整提示词与出处</strong></summary>
 
-两条提示词根据所列原帖重新创作。两张样图均由 Codex 内置生图工具从文字生成，工具未返回具体型号和质量档位。
+两条提示词改自原帖，图用 Codex 内置工具从文字生成，工具没显示具体模型和质量档位。
 
 **A · 电车站的纸鹤** · [No. 172](skills/gpt-image/references/gallery-photography.md)
 
@@ -326,7 +320,7 @@ A single finished 2:3 vertical print with two exactly equal horizontal panels to
 
 ## 生图之后：动图和网页
 
-生图只是第一步。左边把八格序列图交给本地工具，切帧后组装成 GIF；右边将脑内公司做成动图，再用 HTML、CSS 和 JavaScript 加上可点击的房间和开关灯交互。
+左边用本地工具把八格序列图切成单帧，合成 GIF。右边先把「脑内公司」做成动图，再用 HTML、CSS 和 JavaScript 做成网页：能点进各个房间，点「下班」就关灯。
 
 <table>
   <tr>
@@ -341,7 +335,7 @@ A single finished 2:3 vertical print with two exactly equal horizontal panels to
   </tr>
 </table>
 
-完整教程和本地运行方法见[创作流程](docs/creative-workflows.md)。GitHub 文件页不会执行 HTML；下载仓库后在浏览器打开演示，或启动本地服务器。原有静态图和完整图库都在下方。
+完整教程和本地运行方法见[创作流程](docs/creative-workflows.md)。GitHub 上只能看到 HTML 源码，想玩演示就下载仓库，用浏览器打开，或者起个本地服务器。
 
 <details>
 <summary><strong>提示词与可复用工具</strong></summary>
@@ -371,7 +365,7 @@ gpt-image --model gpt-image-2.6-flare \
   --size 512x768 --quality medium -f brain-office.gif
 ```
 
-火焰剑的尖端仍有轻微漂移，暂时只是动画素材，不能当作已调好的系统光标。脑内公司的小字在动画中有变形，所以网页用真实 HTML 显示房间名称和说明。本地工具提供暂停、逐帧拖动、调速与下载，不会自动修复生成图的对齐问题。
+火焰剑的剑尖有点飘，做动画可以，当系统光标不太合适。「脑内公司」里的小字会随帧变化，所以网页上的房间名和说明用 HTML 写。本地播放器原样播放，支持暂停、逐帧拖动、调速和下载。
 
 </details>
 
@@ -379,7 +373,7 @@ gpt-image --model gpt-image-2.6-flare \
 
 ## ✨ GPT Image 2.6 实测
 
-我们从 X 和 Reddit 挑了五个点子，用 `gpt-image-2.6-flare`、`high` 质量重新生成。点击图片可查看 PNG 原图；展开下方提示词，可以找到原帖和改编说明。
+我们从 X 和 Reddit 挑了五个点子，用 `gpt-image-2.6-flare` 生图，质量 `high`。点图看 PNG 原图，展开提示词能看到原帖和改编说明。
 
 <table>
   <tr>
@@ -411,7 +405,7 @@ gpt-image --model gpt-image-2.6-flare \
   </tr>
 </table>
 
-A、B 使用 [No. 31 · 凌渊角色设定图](skills/gpt-image/references/gallery-character-design.md)，参考提示词来自 @MANISH1027512。部分原帖早于 2.6，这里展示的图片由我们重新生成。
+A、B 都拿 [No. 31 · 凌渊角色设定图](skills/gpt-image/references/gallery-character-design.md) 当参考图，参考提示词来自 @MANISH1027512。有些原帖发在 2.6 出来之前。
 
 <details>
 <summary><strong>提示词、命令与结果说明</strong></summary>
@@ -471,7 +465,7 @@ gpt-image --model gpt-image-2.6-flare --moderation auto \
   -p "<上方完整提示词>" --size 1024x1536 --quality high -f docs/infographics-field-guides/flatpack-dragon-26.png
 ```
 
-有些细节没按提示词来：B 把公司名当成了角色名；D 没有画出最初的按钮颜色，结尾的笑点靠台词交代。完整检查结果见[运行记录](docs/image-2.6-samples.md)。参考图库里还保留了[合租房间](skills/gpt-image/references/gallery-architecture-and-interior.md)和[夜市寻人尝试](skills/gpt-image/references/gallery-illustration.md)。
+B 把公司名当成了角色名，D 没画出按钮原来的颜色，笑点全靠台词。两处都记在[运行记录](docs/image-2.6-samples.md)里。图库里还有[合租房间](skills/gpt-image/references/gallery-architecture-and-interior.md)和[夜市寻人尝试](skills/gpt-image/references/gallery-illustration.md)。
 
 </details>
 
@@ -479,7 +473,7 @@ gpt-image --model gpt-image-2.6-flare --moderation auto \
 
 ## ✨ GPT Image 2.5 实测
 
-这两张旧版样图使用 `gpt-image-2.5-sunburst`、`2048x2048`、`high`：一张拆开机械表、标出内部零件，另一张沿用参考图的咖啡街区，打开外墙展示多层内部空间。
+这两张是早先用 `gpt-image-2.5-sunburst`（`2048x2048`、`high`）出的。A 是标了零件的机械表爆炸图，B 是多层咖啡街区的剖视图。
 
 <table>
   <tr>
@@ -503,7 +497,7 @@ gpt-image --model gpt-image-2.6-flare --moderation auto \
 Create a premium technical exploded-view illustration of a fictional mechanical wristwatch called the Meridian 8, centered on a dark slate background with fine blueprint grid accents. Show the watch components separated vertically with precise spacing: sapphire crystal, dial, hands, chapter ring, movement plates, escapement, balance wheel, mainspring barrel, case, crown, and leather strap sections. Use realistic brushed steel, brass, ruby jewel accents, and deep navy dial details. Add crisp callouts and labels with the in-image text "Meridian 8", "Exploded Assembly", "42 mm Case", "25 Jewels", and "Power Reserve 72 h". Include numbered callouts "01" through "10" with short labels like "Balance Wheel", "Mainspring Barrel", and "Sapphire Crystal". The result should be highly detailed, technically believable, sharply rendered, and suitable for an industrial design plate with clean hierarchy, exact labeling, and refined material realism.
 ```
 
-B 使用的参考图来自 [No. 54](skills/gpt-image/references/gallery-isometric.md)，保留街区的整体布局，并重新设计内部空间、楼层和照明。参考图署名：EvoLinkAI · [Source](https://github.com/EvoLinkAI/awesome-gpt-image-2-prompts)。
+B 的参考图是 EvoLinkAI 的 [No. 54](skills/gpt-image/references/gallery-isometric.md)（[Source](https://github.com/EvoLinkAI/awesome-gpt-image-2-prompts)）。街区整体布局没变，室内、楼层和灯光都重做了。
 
 <a href="docs/isometric/isometric-cafe.png"><img src="docs/isometric/isometric-cafe.png" width="320" alt="Original isometric cafe district used as the edit reference"/></a>
 
@@ -523,9 +517,9 @@ Use warm amber interiors against deep teal evening shadows, tactile brick, glaze
 
 <a id="image-example"></a>
 
-## 🖼️ 从参考图到生成结果
+## 🖼️ 从参考图反推提示词
 
-[@LunarXuan](https://github.com/LunarXuan) 贡献了 **Get Prompt from Image**。把参考图交给支持视觉输入的 Agent，提取提示词，再交给 `gpt-image` 等工具生成。下面是贡献者提供的参考图和生成结果。
+[@LunarXuan](https://github.com/LunarXuan) 贡献了 **Get Prompt from Image**：把参考图发给能看图的 Agent，让它反推提示词，再交给 `gpt-image` 或别的生图工具。下面是贡献者的参考图和生成结果。
 
 <table>
   <tr>
@@ -540,23 +534,23 @@ Use warm amber interiors against deep teal evening shadows, tactile brick, glaze
   </tr>
 </table>
 
-上传图片后，可以使用 slash command、`$get-prompt-from-image`，或者直接用自然语言调用：
+上传图片后，用 slash command、`$get-prompt-from-image` 或直接说需求都行：
 
 ```text
 /get-prompt-from-image
 从这张图反推一份复现整图的英文提示词，再用 gpt-image 生成。
 ```
 
-也可以在调用时说明要参考哪些内容，或根据成图指出需要修正的地方。
+可以只借配色或构图，也可以对照成图改提示词。
 
 | 想做什么 | 调用示例 |
 |---|---|
-| 参考画风 | 保留海报的有限配色和块状字形，把雪山骑手换成末班电车。 |
-| 参考构图 | 保留人物的位置、手势和左侧留白，主体换成修表师。 |
-| 组合多张参考图 | 生图时我会附上这两张图。参考图一的配色和图二的布局。 |
-| 根据成图修词 | 图一是参考图，图二是生成结果。杯碟底边被裁掉了，请只改构图那一句。 |
+| 参考画风 | 只用原海报那几种颜色，保留块状字形，把雪山骑手换成末班电车。 |
+| 参考构图 | 人物位置、手势和左侧留白不变，人换成修表师。 |
+| 组合多张参考图 | 生图时我会附上这两张图。配色用图一的，布局用图二的。 |
+| 对照成图改提示词 | 图一是参考图，图二是生成结果。杯碟底部被裁掉了，只改提示词里讲构图的那句。 |
 
-默认输出中英文正向提示词，篇幅随画面复杂度调整。目标工具支持独立负面词，且有具体偏差需要避免时，才会单列负面词。[查看贡献者的左右对比案例](https://github.com/LunarXuan/image-prompt-reverse/tree/main/gallery)。
+默认输出中英文正向提示词，详略看画面复杂度。只有工具支持、又有具体问题要避开时，才单列负面提示词。[看贡献者的左右对比案例](https://github.com/LunarXuan/image-prompt-reverse/tree/main/gallery)。
 
 <details>
 <summary><strong>查看反推提示词</strong></summary>
@@ -579,19 +573,19 @@ photorealistic, 3D render, flat vector style, pure cel shading, watercolor bleed
 
 ## 🚀 快速开始
 
-| 想做什么 | 使用入口 |
+| 想做什么 | 怎么用 |
 |---|---|
 | 生成或编辑图片 | [`gpt-image`](skills/gpt-image/SKILL.md) |
-| 从参考图提取 Prompt | [`get-prompt-from-image`](skills/get-prompt-from-image/SKILL.md) |
-| 在终端调用 | 下方 CLI 示例，按选定模型填写 `--model` |
+| 从参考图反推提示词 | [`get-prompt-from-image`](skills/get-prompt-from-image/SKILL.md) |
+| 在终端调用 | 下方 CLI 示例，用 `--model` 指定模型 |
 
 <a id="model-selection"></a>
 
 ### 模型选择
 
-可以在请求里点名模型，也可以通过终端环境变量 `GPT_IMAGE_MODEL` 设置个人默认。单次指定优先。两者都没设时，默认直连 OpenAI 的 GPT Image 2.6 Flare。失败时不会自动切换扣费渠道。
+默认直连 OpenAI，用 GPT Image 2.6 Flare。想换默认模型，在终端设 `GPT_IMAGE_MODEL`：`export GPT_IMAGE_MODEL="Seedream 5.5"` 设置，`unset GPT_IMAGE_MODEL` 取消。请求里指定了模型，就以请求为准。请求失败不会在 OpenAI 和 OpenRouter 之间自动切换。
 
-设置 `OPENROUTER_API_KEY` 后，可以指定 **Nano Banana 3**、**Seedream 5.5**、**FLUX 3.1 Image**、**Qwen Image 3 Pro** 或 **MiniMax H3 Image**，每次从文字生成一张静态图。详见[格式和选项](skills/gpt-image/references/models.md#openrouter)。改图、蒙版和 GIF 继续使用 GPT Image 直连。
+设置 `OPENROUTER_API_KEY` 后，还能用 **Nano Banana 3**、**Seedream 5.5**、**FLUX 3.1 Image**、**Qwen Image 3 Pro** 和 **MiniMax H3 Image** 文生图（单张静态图），详见[格式和选项](skills/gpt-image/references/models.md#openrouter)。改图、蒙版和 GIF 只走 GPT Image 直连。
 
 ```bash
 # 以下两条命令离线运行，不需要密钥
@@ -599,37 +593,41 @@ gpt-image --list-models
 gpt-image --dry-run --model "Seedream 5.5" -p "Melbourne tram, screen-printed travel poster" --size portrait
 ```
 
-去掉 `--dry-run` 才会发起一次付费请求。用 `export GPT_IMAGE_MODEL="Seedream 5.5"` 设置个人默认，用 `unset GPT_IMAGE_MODEL` 恢复原来的选择。
+去掉 `--dry-run` 才会真正发起付费请求。
 
 ### 直连 GPT Image
 
-| 模型 | 适合的起点 |
+| 模型 | 适用场景 |
 |---|---|
 | `gpt-image-2.6-flare` | **默认**：快速生图和编辑 |
-| `gpt-image-2.6-sunburst` | 细节要求更高的生成与精确编辑 |
-| `gpt-image-2.5-flare` / `gpt-image-2.5-sunburst` | 继续使用 2.5 工作流 |
-| `gpt-image-2` | 保留 Image 2 工作流 |
+| `gpt-image-2.6-sunburst` | 细节要求高的生图和精细改图 |
+| `gpt-image-2.5-flare` / `gpt-image-2.5-sunburst` | 继续用 2.5 工作流 |
+| `gpt-image-2` | 沿用 Image 2 工作流 |
 
-OpenAI 直连支持生成和编辑 PNG、JPEG、WebP 和 GIF，默认质量为 `high`，草稿可以先用 `low`。2.5 和 2.6 还支持 `xhigh`、`max`。2.6 可用 `--complexity` 单独设置规划强度。序列图可以用 `gpt-image animate` 在本地组装成动图。已经测试过的 2.6 Flare 生图和参考图编辑见[运行记录](docs/image-2.6-samples.md)。
+直连 OpenAI 可以生成和编辑 PNG、JPEG、WebP、GIF。质量默认 `high`，打草稿先用 `low`；2.5 和 2.6 还有 `xhigh`、`max`。2.6 能用 `--complexity` 单独调规划强度。序列图可以用 `gpt-image animate` 在本地合成动图。2.6 Flare 的生图和参考图编辑示例见[运行记录](docs/image-2.6-samples.md)。
 
-通过 OpenAI 直连改图时，先把相关 PDF 页面导出为 PNG、WebP 或 JPG，再通过 `-i` 附加。参见[支持的参考图片格式](https://developers.openai.com/api/reference/python/resources/images/methods/edit)。提示词里的必需文字和编辑约束仍要说清楚。
+兼容性和实测设置见[模型说明](skills/gpt-image/references/models.md)。[GPT Image 2.5 Prompt 模板](skills/gpt-image/references/templates-gpt-image-2.5.md)的生成结果还没在本地检查过。
+
+要改 PDF 页面，先导出成 PNG、WebP 或 JPG，再用 `-i` 传进去，提示词里写清哪些原文保留、哪些能改。格式要求见[参考图片格式](https://developers.openai.com/api/reference/python/resources/images/methods/edit)。
 
 #### 可编辑 SVG
 
 <a href="docs/assets/lighthouse.svg"><img src="docs/assets/lighthouse.svg" width="142" alt="可编辑的灯塔图标"/></a>
 
-[这张实测图标](docs/assets/lighthouse.svg)有 15 条矢量路径。用下面的命令生成自己的版本。CLI 的 SVG 模式限 GPT Image 2.6 单张文生图，不接受参考图、蒙版或压缩。生成参考图和编写 SVG 分别计费。使用量会发到标准错误流，标准输出仍是文件路径。
+[这张实测图标](docs/assets/lighthouse.svg)有 15 条矢量路径，用下面的命令能生成一张类似的。
+
+SVG 只支持 GPT Image 2.6 单张文生图，不能带参考图、蒙版和压缩参数。生成参考图和写 SVG 分开计费。
 
 ```bash
 gpt-image --model gpt-image-2.6-flare --format svg --quality low --complexity low --moderation auto \
   -p 'Flat editable vector emblem depicting a small vermilion lighthouse with two cream stripes standing on three layered navy waves, a circular saffron sun behind it. Clean bold geometry, elegant negative space. Center on an ivory square. No text or lettering, no bitmap, shadows or gradients. Use simple closed paths and distinct fill colors.' -f lighthouse.svg
 ```
 
-默认写 SVG 的模型是 `gpt-6.1-sol`。未启用作者模型选择的项目请传 `--svg-model auto`。[参数与实测记录](skills/gpt-image/references/models.md#editable-svg)
+默认用 `gpt-6.1-sol` 写 SVG。项目里选不了这个模型的话，传 `--svg-model auto`。用量输出到 stderr，文件路径输出到 stdout。[参数与实测记录](skills/gpt-image/references/models.md#editable-svg)
 
 #### 透明图标
 
-例如，用 2.6 Flare 生成一个透明背景图标：
+用 2.6 Flare 生成透明背景图标：
 
 ```bash
 gpt-image --model gpt-image-2.6-flare \
@@ -637,19 +635,17 @@ gpt-image --model gpt-image-2.6-flare \
   --quality medium --background transparent --format png -f leaf.png
 ```
 
-[模型说明](skills/gpt-image/references/models.md)列出了兼容性和已验证的设置。[GPT Image 2.5 Prompt 模板](skills/gpt-image/references/templates-gpt-image-2.5.md)也可以试，但我们还没有在本地逐一验证出图。图库中的图片保留原始模型和来源标注。
-
-安装后，把图库提示词复制到 `gpt-image --model <已选模型> -p "…"`，或直接告诉 Agent：*生成技能图库中的波士顿春季海报。*
-
 ### 文本 → 图片
+
+装好以后，把图库里的提示词填进 `gpt-image --model <已选模型> -p "…"`，或者直接跟 Agent 说：*用图库里的波士顿春季海报提示词生成一张。*
 
 ```bash
 gpt-image --model gpt-image-2.6-flare -p "晚上10点的逼真便利店" --size 1k --quality high -f store.png
 ```
 
-底层实现：`POST /v1/images/generations`，传入显式选择的模型。
+底层调用 `POST /v1/images/generations`，传入所选模型。
 
-### 文字 + 参考图像 → 图像（编辑）
+### 文本 + 参考图 → 图片（编辑）
 
 ```bash
 # 单参考图编辑 / 重风格化
@@ -665,30 +661,21 @@ gpt-image --model gpt-image-2.6-sunburst -p "将天空替换为极光" \
   -i photo.jpg -m sky_mask.png -f aurora.png
 ```
 
-底层实现：`POST /v1/images/edits`（多部分表单）。GPT Image 2、2.5 和 2.6 模型沿用此接口，支持多个 `-i` 输入及可选的 `-m` 掩码。响应仍从 `data[].b64_json` 读取，不传 `response_format`。详见[模型兼容性说明](skills/gpt-image/references/models.md)。
+GPT Image 2、2.5 和 2.6 底层都调 `POST /v1/images/edits`（multipart 表单）。CLI 里每张参考图一个 `-i`，蒙版用 `-m`。直接调 API 时别传 `response_format`，从 `data[].b64_json` 读结果。详见[模型兼容性说明](skills/gpt-image/references/models.md)。
 
 <a id="install"></a>
 
 ## 📥 安装
 
-首次安装或更新，把这句话发给 coding agent 就行：
+把这句话发给 coding agent，就能安装或更新：
 
 ```text
 帮我安装或更新 GPT Image Skill：https://raw.githubusercontent.com/wuyoscar/GPT-Image2-Skill/main/docs/install.md
 ```
 
-Agent 会检查现有安装，选择对应的更新方式，再验证结果。你也可以自行使用下方命令。
+Agent 会先看装了什么，跑对应的更新命令，再检查结果。
 
-可以任选一个 Skill，也可以同时安装：`gpt-image` 负责生成和编辑图片，`get-prompt-from-image` 负责从参考图提取 Prompt。
-
-安装前先检查 Skill 或 CLI 是否已经可用，保留已有 Skill 目录和 API Key 文件。优先使用运行时自带的 skill list/status 命令；安装到全局或共享目录前，先征得用户同意。
-
-```bash
-command -v gpt-image || true
-command -v uv >/dev/null && uv tool list | grep -E '^gpt-image-cli([[:space:]]|$)' || true
-test -n "${OPENAI_API_KEY:-}" && echo "OPENAI_API_KEY is already set (value hidden)"
-test -n "${OPENROUTER_API_KEY:-}" && echo "OPENROUTER_API_KEY is already set (value hidden)"
-```
+手动装的话：生图、改图用 `gpt-image`，从参考图反推提示词用 `get-prompt-from-image`，装一个或都装都行。
 
 <details>
 <summary><strong>Claude Code</strong></summary>
@@ -698,7 +685,7 @@ test -n "${OPENROUTER_API_KEY:-}" && echo "OPENROUTER_API_KEY is already set (va
 /plugin install gpt-image@wuyoscar-skills
 ```
 
-想让它自动更新：运行 `/plugin`，打开 **Marketplaces**，选中 **wuyoscar-skills**，打开自动更新。第三方插件市场默认不自动更新。
+第三方插件市场默认不自动更新。要开的话，运行 `/plugin`，在 **Marketplaces** 里选中 **wuyoscar-skills**，打开自动更新。
 
 </details>
 
@@ -712,20 +699,20 @@ codex plugin marketplace add wuyoscar/GPT-Image2-Skill --ref main
 codex plugin add gpt-image@wuyoscar-skills
 ```
 
-旧版 Codex 用 `skills` 安装器装两个 Skill，它会记录来源，方便以后更新：
+旧版 Codex 用 `skills` 装两个 Skill，安装器会记下来源，方便以后更新：
 
 ```bash
 npx --yes skills@latest add wuyoscar/GPT-Image2-Skill --skill gpt-image get-prompt-from-image --agent codex --copy
 ```
 
-安装后重启 Codex，让新的 skills 生效。
+装完重启 Codex。
 
 </details>
 
 <details>
 <summary><strong>其他 Agent（npx skills）</strong></summary>
 
-对于 cross-agent `skills` 安装器已经支持的运行时，可以选择任意一个 Skill，也可以直接从 GitHub 同时安装两个：
+`skills` 支持你的 Agent 的话，可以直接从 GitHub 装，两个 Skill 单装、全装都行：
 
 ```bash
 # 将 --agent 改为 claude-code、codex、opencode、openclaw 或其他受支持运行时。
@@ -735,14 +722,14 @@ npx --yes skills@latest add wuyoscar/GPT-Image2-Skill \
   --agent codex --copy
 ```
 
-这些示例刻意不加 `--global`。只有当你明确想把这个 Skill 安装到该运行时的全局 / 共享 skills 目录时，才添加 `--global`。
+装到 Agent 的全局或共享 skills 目录才加 `--global`。
 
 </details>
 
 <details>
 <summary><strong>手动安装 Agent Skill</strong></summary>
 
-把 `AGENT_SKILLS_DIR` 设置为你的 Agent 运行时所使用的 skills 目录，然后把一个或两个 skill 文件夹软链接进去。
+把 `AGENT_SKILLS_DIR` 设成 Agent 的 skills 目录，再把需要的 Skill 目录软链接进去。
 
 ```bash
 git clone https://github.com/wuyoscar/GPT-Image2-Skill.git
@@ -780,15 +767,17 @@ gpt-image --model gpt-image-2.6-flare -p "a cat astronaut"
 
 ### 更新
 
-一条命令更新找到的所有安装：
+一条命令更新插件、Skill 和 CLI：
 
 ```bash
 gpt-image update
 ```
 
-它会查找 Claude Code 插件、Codex 插件、用 `npx skills` 安装的 Skill（当前项目和全局）以及 uv 安装的 CLI，再分别调用各自的更新命令。其他插件和 Skill、手动复制的目录和软链接都不会动。加 `--dry-run` 先看要跑哪些命令，给 Agent 用可以加 `--json`。更新后重新开始一次 Agent 会话。
+本项目的 Claude Code 和 Codex 插件、`npx skills` 装的 Skill（当前项目和全局）、uv 装的 CLI，各用各的命令更新。手动复制的目录和软链接会跳过。
 
-如果 PATH 里没有 `gpt-image`，或者版本还没有这个命令，可以不安装、直接运行最新版：
+加 `--dry-run` 预览命令，给 Agent 用可以加 `--json`。更新完新开一个 Agent 会话。
+
+PATH 里找不到 `gpt-image`，或者旧版没有 `update`，可以不装、直接跑最新版：
 
 ```bash
 uvx --refresh --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image update
@@ -810,7 +799,9 @@ uvx --refresh --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image 
 
 </details>
 
-> **密钥** · 直连 OpenAI 用 `OPENAI_API_KEY`，OpenRouter 用 `OPENROUTER_API_KEY`。只需配置所选渠道。凭证依次从进程环境、当前目录的 `.env`、`~/.env` 读取。变量显式设为空值时不再回退。Codex 用户也可以点名使用内置工具。
+> **密钥** · OpenAI 用 `OPENAI_API_KEY`，OpenRouter 用 `OPENROUTER_API_KEY`，用哪个配哪个。CLI 先读进程环境变量，再依次查当前目录的 `.env` 和 `~/.env`；环境变量设成空字符串时，两个文件都不读。
+>
+> 在 Codex 里也可以直接让它用内置工具生图。
 
 <a id="cli-reference"></a>
 
@@ -824,7 +815,7 @@ uvx --refresh --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image 
 | 标志 | 取值 | 默认值 | 适用范围 | 备注 |
 |---|---|---|---|---|
 | `-p, --prompt` | 字符串 | 必需 | 两者 | 完整的提示文本。 |
-| `--model` | 型号 ID 或支持的 OpenRouter 名称 | `GPT_IMAGE_MODEL`，再到 `gpt-image-2.6-flare` | 两者 | 优先于个人默认。 |
+| `--model` | 型号 ID 或支持的 OpenRouter 名称 | `GPT_IMAGE_MODEL`，再到 `gpt-image-2.6-flare` | 两者 | 优先于 `GPT_IMAGE_MODEL`。 |
 | `--list-models` | 开关 | 关 | 两者 | 离线列出支持的模型，无需提示词。 |
 | `--dry-run` | 开关 | 关 | 两者 | 只预览渠道、模型和参数。 |
 | `--aspect-ratio` | 如 `3:4` | `1:1` | OpenRouter | 搭配分辨率档位，见 [OpenRouter 选项](skills/gpt-image/references/models.md#openrouter)。下方参数按 OpenAI 直连说明。 |
@@ -836,7 +827,7 @@ uvx --refresh --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image 
 | `--quality` | `auto` · `low` · `medium` · `high` · `xhigh` · `max` | `high` | 两者 | `xhigh` / `max` 支持 2.5 和 2.6 模型；先用 `low` 草稿评估质量、延迟和费用。 |
 | `-n, --n` | 1-10 | 1 | 两者 | 批量生成。`n>1` 时文件名后缀依次为 `_0`、`_1`、… |
 | `--background` | `auto` · `opaque` · `transparent` | API 默认 | 两者 | 透明背景必须用 PNG/WebP；Image 2 的透明支持仍为预览。 |
-| `--moderation` | `auto` · `low` | `low` | 生成 | 这里默认用 `low`，更适合广泛探索提示词；如果你想回到更严格的 API 侧默认行为，就手动切到 `auto`。 |
+| `--moderation` | `auto` · `low` | `low` | 生成 | 默认 `low`，方便多试提示词；想要 API 更严格的默认审核就改成 `auto`。 |
 | `--format` | `png` · `jpeg` · `webp` · `gif` · `svg` | `png` | 直连 | SVG 仅 2.6 单张生成。 |
 | `--complexity` | `low` · `medium` · `high` | API 默认 | 2.6 | 控制生成或编辑的规划强度。 |
 | `--svg-model` | 作者模型 ID 或 `auto` | `gpt-6.1-sol` | SVG | auto 省略作者配置。 |
@@ -844,19 +835,19 @@ uvx --refresh --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image 
 | `--frames` / `--frame-duration` | 2-16 / 20-2000 ms | API: 9 / 200 | GIF | 帧数与每帧时长；GIF 默认尺寸为 `auto`。 |
 | `--compression` | 0-100 | 不传 | 两者 | 仅适用于 JPEG/WebP。 |
 
-### 预算 / 质量指南
+### 预算与画质
 
-通过 `--quality` 调节生成预算。
+用 `--quality` 控制花费，默认 `high`。
 
-- `low` = 便宜的草稿 / 收集 / 多变体
-- `medium` = 正常探索 / 风格试探
-- `high` = 最终海报，中文文本，图表，论文图形，横幅
+- `low`：打草稿、低成本批量出图
+- `medium`：试想法和风格
+- `high`：海报定稿、带中文的图、图表、论文配图和横幅
 
-如果你要生成数十个候选项，先从 `low` 开始，仅对决选的最终稿使用 `high` 重新运行。2.5/2.6 的 `xhigh` / `max` 可用于细节要求更高的版本。比较档位前，先约定新增出图数量和费用。
+一次出几十张时先用 `low`，挑好了再用 `high` 重跑。用 2.5/2.6 画细节多的图，可以试试 `xhigh` 和 `max`。
 
 ### 从画廊 Prompt → CLI / SDK
 
-每个条目包含提示词和元数据（`"size"` · `"quality"` · 来源），调用时使用下面的 CLI / SDK 示例。这里采用 `"portrait"` 和 `"high"`：
+图库每条都附提示词、`"size"`、`"quality"` 和来源。下面的 CLI 和 SDK 示例用 `"portrait"` 和 `"high"`：
 
 ```bash
 # CLI
@@ -875,35 +866,37 @@ result = client.images.generate(
 )
 ```
 
-遇到需要参考图的编辑任务，在 CLI 上追加 `-i ref.png`（可重复）以及可选的 `-m mask.png`，或把 SDK 调用换成 `client.images.edit(...)` 并传 `image=[open(p, "rb") for p in refs]`。通用输出参数不变；`--moderation` 仅用于生成，不传给编辑接口。
+改图时，每张参考图加一个 `-i ref.png`，有蒙版再加 `-m mask.png`。SDK 里用 `client.images.edit(...)`，传 `image=[open(p, "rb") for p in refs]`。其他输出参数不变，`--moderation` 只用于生成。
 
-退出码 `0` 表示成功，`1` 表示服务错误或拒绝，`2` 表示参数有误或所选渠道缺少密钥。
+退出码 `0` 表示成功，`1` 表示服务出错或拒绝请求，`2` 表示参数有误或所选渠道缺少密钥。
 
 </details>
 
 <a id="guides"></a>
 
-## 📚 参考与阅读
+## 📚 提示词与参考资料
 
-> [!CAUTION]
-> 科研配图可以用生成图作为参考、workflow sketch 或风格样稿。正式放入论文前，请另行制作并核验最终图示；直接采用未经处理的生成图容易误导读者。
+> [!TIP]
+> 生成图可以拿来做参考、画流程草图、试风格。论文里的图单独画，检查过再用。
 
-需要可编辑的论文框架图？[code2fig](https://github.com/wuyoscar/code2fig) 提供两个技能。可以从论文 PDF 复刻原图，也可以参考 36 个独立的 Python 模板画新图。
+要画可编辑的论文框架图，可以用 [code2fig](https://github.com/wuyoscar/code2fig) 的两个 Skill：从论文 PDF 复刻原图，或参考 36 个独立的 Python 模板画新图。
 
 ### 📖 提示词基础
 
 <details>
 <summary><strong>显示提示词笔记</strong></summary>
 
-这些笔记参考了 [Image 2 Cookbook](skills/gpt-image/references/openai-cookbook.md)。[2.5 参考索引](skills/gpt-image/references/openai-image-2.5.md)按任务整理官方指南，迁移说明另放一份文件。各模型都能借用图库风格，已经写好的详细提示词也可以直接使用。API 参数见[模型说明](skills/gpt-image/references/models.md)，社区模板各自保留来源标注。
+不管用哪个模型，喜欢某个图库例子的风格，就从它开始；提示词已经把效果写清楚了，直接用就行。
 
-1. **先结构，再目标。** 使用一致的顺序：`背景/场景 → 主体 → 关键细节 → 限制条件`，并**说明预期用途**（广告、UI 原型、信息图），以便模型选择正确模式和润色等级。
-2. **任何格式都可；一致性更重要。** 简短提示、描述段落、JSON 风格结构、指令风格提示和标签式提示均可。建议选择便于阅读和维护的提示词格式。
-3. **具体 + 质量线索。** 要具体说明材料、形状、纹理和媒介（照片、水彩、3D 渲染）。仅在必要时添加针对性的质量线索：*胶片颗粒*、*纹理笔触*、*微距细节*。要实现照片级真实感，直接写 *“photorealistic”*；*“真实照片”*、*“用真实相机拍摄”* 和 *“iPhone 照片”* 也有帮助。
-4. **原样引用必需文字。** 标语、价格、汉字等需要显示在图片中的内容，用直引号括起并保留原文。
-5. **提前选择宽高比。** 提示前先确定 1:1 / 3:4 / 4:3 / 9:16 / 16:9 / 3:1。提示词中的宽高比应与 `--size` 一致。
-6. **一主角，配角辅助。** 复杂场景最好有一个明显的主体，其它作为配角细节表现。
-7. **按实际任务评估质量档位。** 对 2.5 的文字、图表和多面板任务，在用户授权的设置内比较可读性与排版；CLI 仍默认 `high`，具体档位根据实际文字和排版效果选择。
+1. **写清场景和用途。** 可以按 `背景/场景 → 主体 → 关键细节 → 限制条件` 的顺序写，并**说明你在做什么**（广告、UI 原型、信息图），模型才知道该用什么风格、做到多精细。
+2. **选个好读、好改的格式。** 短提示、描述段落、JSON、指令式、标签式都行，长期用就固定一种。
+3. **把细节写具体。** 说清材料、形状、纹理和媒介（照片、水彩、3D 渲染）。想要 *胶片颗粒*、*纹理笔触* 或 *微距细节* 这类效果时再写上。要照片感，可以试 *“photorealistic”*、*“真实照片”*、*“用真实相机拍摄”* 或 *“iPhone 照片”*。
+4. **要显示的文字加直引号。** 标语、价格、汉字这类要出现在图里的字，用直引号括起来，原样照抄。
+5. **先定宽高比。** 写提示词前先定好 1:1 / 3:4 / 4:3 / 9:16 / 16:9 / 3:1，和 `--size` 保持一致。
+6. **突出一个主体。** 复杂场景留一个明显的主体，其余都是陪衬。
+7. **看文字和排版。** 比较 2.5 在文字、图表或多面板上的档位时，看文字能不能读清、排版是否符合提示词。
+
+这些建议参考了 [Image 2 Cookbook](skills/gpt-image/references/openai-cookbook.md)。[2.5 参考索引](skills/gpt-image/references/openai-image-2.5.md)按任务整理官方指南，迁移说明另放一份文件。API 参数见[模型说明](skills/gpt-image/references/models.md)。
 
 | 需要的资料 | 路径与用途 |
 |---|---|
@@ -918,41 +911,41 @@ result = client.images.generate(
 
 <a id="image-25-reading"></a>
 
-### 📚 GPT Image 2.5：先理解工作方式
+### 📚 GPT Image 2.5 延伸阅读
 
-优先英文官方资料与知名媒体，再看开发者指南；中文资料只作补充。这些链接供按需阅读。接口细节以 OpenAI 文档为准。
+先看官方资料和知名媒体，再看开发者指南。接口细节直接查 OpenAI 文档。
 
-#### 🌐 英文优先 · 8 个来源
+#### 🌐 英文资料 · 8 个来源
 
 | 来源 | 文章 | 值得看什么 |
 |---|---|---|
-| 🏛️ **1 · OpenAI** | [官方发布](https://openai.com/index/introducing-chatgpt-images-2-5/) | 参考图驱动的编辑、ChatGPT 新交互，以及 Flare/Sunburst 分工。 |
-| 📖 **2 · OpenAI Docs** | [Image prompting: GPT Image 2.5](https://developers.openai.com/api/docs/guides/image-prompting?model=gpt-image-2.5) | 官方模型选择、参考图角色分配、单点编辑与结果检查。 |
-| 📰 **3 · Axios** | [Exclusive hands-on](https://www.axios.com/2026/09/08/exclusive-hands-on-with-chatgpts-new-image-editor) | 记者对主体相似度保持和视觉定位编辑的上手体验。 |
-| 🧪 **4 · TechRadar** | [24 小时上手](https://www.techradar.com/ai-platforms-assistants/chatgpt/chatgpt-images-2-5-is-out-ive-been-testing-it-for-24-hours-and-these-are-the-3-new-features-youll-actually-use) | 日常编辑、草图生图与任务模板怎么用。 |
-| ✏️ **5 · The Verge** | [Sketch walkthrough](https://www.theverge.com/ai-artificial-intelligence/991727/openai-chatgpt-images-2-5-sketch) † | Sketch 主题报道，原文待获取。 |
-| 🛠️ **6 · Apidog** | [API 上手](https://apidog.com/blog/gpt-image-2-5-api/) · [模型对比](https://apidog.com/blog/gpt-image-2-5-flare-vs-sunburst-vs-gpt-image-2/) | 第三方实现与迁移思路；接口细节仍需对照官方文档。 |
-| ⚖️ **7 · OrcaRouter** | [面向开发者的 Flare / Sunburst 对比](https://www.orcarouter.ai/blog/gpt-image-2-5-flare-sunburst) ‡ | 按任务选择模型的建议，性能说法仍需独立核验。 |
+| 🏛️ **1 · OpenAI** | [官方发布](https://openai.com/index/introducing-chatgpt-images-2-5/) | 用参考图改图、ChatGPT 的新用法、Flare 和 Sunburst 的分工。 |
+| 📖 **2 · OpenAI Docs** | [Image prompting: GPT Image 2.5](https://developers.openai.com/api/docs/guides/image-prompting?model=gpt-image-2.5) | 怎么选模型、给每张参考图分配用途、只改一处、检查结果。 |
+| 📰 **3 · Axios** | [Exclusive hands-on](https://www.axios.com/2026/09/08/exclusive-hands-on-with-chatgpts-new-image-editor) | 记者实测：改图后主体还像不像，以及怎么圈出要改的地方。 |
+| 🧪 **4 · TechRadar** | [24 小时上手](https://www.techradar.com/ai-platforms-assistants/chatgpt/chatgpt-images-2-5-is-out-ive-been-testing-it-for-24-hours-and-these-are-the-3-new-features-youll-actually-use) | 日常改图、用草图生图、套任务模板。 |
+| ✏️ **5 · The Verge** | [Sketch walkthrough](https://www.theverge.com/ai-artificial-intelligence/991727/openai-chatgpt-images-2-5-sketch) † | Sketch 功能介绍。 |
+| 🛠️ **6 · Apidog** | [API 上手](https://apidog.com/blog/gpt-image-2-5-api/) · [模型对比](https://apidog.com/blog/gpt-image-2-5-flare-vs-sunburst-vs-gpt-image-2/) | 第三方接入和迁移思路。 |
+| ⚖️ **7 · OrcaRouter** | [面向开发者的 Flare / Sunburst 对比](https://www.orcarouter.ai/blog/gpt-image-2-5-flare-sunburst) ‡ | 不同任务怎么选模型。 |
 | 🧩 **8 · FindSkill** | [Sketch 分步指南](https://findskill.ai/blog/chatgpt-images-2-5-sketch-tool-explained/) | 用草图表达布局，再用文字补充要求。 |
 
-#### 🗂️ 中文补充 · 2 个来源
+#### 🗂️ 中文资料 · 2 个来源
 
 | 来源 | 文章 | 值得看什么 |
 |---|---|---|
-| 🧪 **9 · 人人都是产品经理** | [读者补充链接](https://www.woshipm.com/ai/6461898.html) † | 提供者介绍为 2 与 2.5 的实测对比；内容仍待核验。 |
-| 🗞️ **10 · 軟體玩家** | [阿正老師的功能整理](https://pcrookie.com/chatgpt-images-2-5-intro-2026/) | 根据官方公告与媒体报道整理的功能介绍。 |
+| 🧪 **9 · 人人都是产品经理** | [读者补充链接](https://www.woshipm.com/ai/6461898.html) † | 据读者介绍，是 2 和 2.5 的实测对比。 |
+| 🗞️ **10 · 軟體玩家** | [阿正老師的功能整理](https://pcrookie.com/chatgpt-images-2-5-intro-2026/) | 结合官方公告和媒体报道梳理新功能。 |
 
-*资料访问状态，核验于 2026-09-09：† The Verge 与人人都是产品经理的原文待核验。‡ OrcaRouter 仅取得索引内容。*
+*2026-09-09 查阅。† 没读到 The Verge 和人人都是产品经理的全文。‡ 只看了 OrcaRouter 的索引，性能说法没有独立核实。*
 
-**在 CLI 中使用 ChatGPT 草图：** Sketch、Templates、Comments 在 ChatGPT 中使用。将草图导出为图片后，通过 `-i` 附加。需要本地任务说明时，从 [2.5 可选参考索引](skills/gpt-image/references/openai-image-2.5.md)选择一份即可。
+**在 CLI 里用 ChatGPT 草图：** Sketch、Templates 和 Comments 都在 ChatGPT 里用。把草图导出成图片，再用 `-i` 传进来。各类任务的说明见 [2.5 可选参考索引](skills/gpt-image/references/openai-image-2.5.md)。
 
 <a id="gallery-index"></a>
 
 ## 🎨 分类图库
 
-> 展开分类即可查看图片和提示词。完整的 191 个提示词见 [`gallery.md`](skills/gpt-image/references/gallery.md) 及其链接的 `gallery-*.md` 分类文件。
+> 展开分类看图和提示词。全部 191 条提示词的索引在 [`gallery.md`](skills/gpt-image/references/gallery.md)，完整内容在对应的 `gallery-*.md`。
 >
-> **来源标签。** `Curated` 表示由本 repo 整理、改写或重新设计的 prompt / image；外部来源条目继续保留可见的作者和来源链接。
+> 我们挑选或大幅改过的提示词和图片标为 `Curated`。外部条目附作者和来源链接，图库图片注明原始模型和出处，社区模板保留署名。
 
 <table>
   <tr>
@@ -3522,9 +3515,9 @@ Create a dark surrealist tattoo design sheet in portrait format. Subject: a gian
 
 <a id="community"></a>
 
-## 🤝 参与贡献
+## 🤝 贡献指南
 
-欢迎贡献。新增 Prompt、图片、分类或运行时集成前，请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
+想加 Prompt、图片、分类，或接入新的运行时，先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 社区规范：
 
@@ -3542,7 +3535,7 @@ Create a dark surrealist tattoo design sheet in portrait format. Subject: a gian
 - [EvoLinkAI/awesome-gpt-image-2-prompts](https://github.com/EvoLinkAI/awesome-gpt-image-2-prompts)
 - [YouMind-OpenLab/awesome-gpt-image-2](https://github.com/YouMind-OpenLab/awesome-gpt-image-2)
 - [ZeroLu/awesome-gpt-image](https://github.com/ZeroLu/awesome-gpt-image)
-- [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice)：README 表格与章节组织参考。
+- [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice)：README 的表格和章节安排参考了它。
 
 <details>
 <summary><strong>社区动态</strong></summary>
@@ -3573,4 +3566,4 @@ Create a dark surrealist tattoo design sheet in portrait format. Subject: a gian
 
 ## 📄 License
 
-本项目采用 [MIT License](LICENSE) 许可。请保留图库条目的作者和来源标注。
+本项目采用 [MIT License](LICENSE)。使用图库内容时请保留作者署名和出处。
