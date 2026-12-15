@@ -48,7 +48,7 @@
   </tr>
 </table>
 
-Ask `gpt-image` for a picture, or give `get-prompt-from-image` a reference to turn into a prompt. You can name a model or leave it out. The agent finds a relevant [gallery example](skills/gpt-image/references/gallery.md) and adapts its visual choices to your subject.
+Ask `gpt-image` for a picture, or give `get-prompt-from-image` a reference to turn into a prompt. You can name a model or leave it out. The agent finds a matching [gallery example](skills/gpt-image/references/gallery.md) and adapts its style to your subject.
 
 > Use Seedream 5.5 to make a 1950s screen-printed travel poster of a Melbourne tram. Only print the title “MELBOURNE”.
 
@@ -56,7 +56,9 @@ Ask `gpt-image` for a picture, or give `get-prompt-from-image` a reference to tu
 
 ## December picks · 12 prompts to try
 
-The same prompt library works across models. We adapted public ideas from X, generated each image from text and inspected the result. The first ten samples use OpenRouter. The last two use OpenAI directly. Click a preview for the original PNG. [Run notes and all 18 examples](docs/december-samples.md).
+We adapted ideas from public posts on X, generated the images from text and checked each result. Same prompt library, different models: OpenRouter for the first ten, OpenAI directly for the last two. Click a preview for the original PNG. [Run notes and all 18 examples](docs/december-samples.md).
+
+To run an example, set `PROMPT` to its prompt. Each command sends a paid request.
 
 ### Posters · shape and type
 
@@ -83,8 +85,6 @@ The same prompt library works across models. We adapted public ideas from X, gen
 
 <details>
 <summary><strong>Full prompts and commands · 174 / 175 / 176 / 177</strong></summary>
-
-Set `PROMPT` to the text for the example you want. Running its command makes a paid request.
 
 **A · Melbourne in three inks** · [No. 174](skills/gpt-image/references/gallery-typography-and-posters.md#no-174--melbourne-in-three-inks)
 
@@ -156,8 +156,6 @@ gpt-image --model qwen/qwen-image-3-pro --size 1k --aspect-ratio 3:4 --format pn
 <details>
 <summary><strong>Full prompts and commands · 180 / 181 / 186 / 187</strong></summary>
 
-Set `PROMPT` to the text for the example you want. Running its command makes a paid request.
-
 **A · A kettle waters the basil** · [No. 180](skills/gpt-image/references/gallery-illustration.md#no-180--a-kettle-waters-the-basil)
 
 ```text
@@ -218,8 +216,6 @@ gpt-image --model minimax/minimax-h3-image --size 1k --aspect-ratio 4:3 --format
 <details>
 <summary><strong>Full prompts and commands · 188 / 191</strong></summary>
 
-Set `PROMPT` to the text for the example you want. Running its command makes a paid request.
-
 **A · Nine shots of one cherry can** · [No. 188](skills/gpt-image/references/gallery-brand-systems-and-identity.md#no-188--nine-shots-of-one-cherry-can)
 
 ```text
@@ -259,8 +255,6 @@ gpt-image --model qwen/qwen-image-3-pro --size 1k --aspect-ratio 1:1 --format pn
 
 <details>
 <summary><strong>Full prompts and commands · 178 / 179</strong></summary>
-
-Set `PROMPT` to the text for the example you want. Running its command makes a paid request.
 
 **A · Letters from the Tide** · [No. 178](skills/gpt-image/references/gallery-typography-and-posters.md#no-178--letters-from-the-tide)
 
@@ -306,7 +300,7 @@ Try borrowing the ink outline and wet reflection from A for a fox on a pier. Or 
 <details>
 <summary><strong>Full prompts and sources</strong></summary>
 
-Both prompts adapt ideas from the linked posts. These are new text-only generations made in Codex. The tool did not expose a model ID or quality setting.
+We adapted both prompts from the linked posts and generated the images from text alone in Codex. The tool didn't show the model ID or quality setting.
 
 **A · A paper crane at the tram stop** · [No. 172](skills/gpt-image/references/gallery-photography.md)
 
@@ -326,7 +320,7 @@ A single finished 2:3 vertical print with two exactly equal horizontal panels to
 
 ## After the image: animation and web
 
-The image is the starting asset. On the left, the local tool slices an eight-cell sheet into a GIF. On the right, the brain office becomes an animation and a webpage with clickable rooms and a clock-in/out toggle.
+On the left, the local tool slices an eight-cell sheet into a GIF. On the right, the brain office becomes an animation and a webpage with clickable rooms and a clock-in/out toggle.
 
 <table>
   <tr>
@@ -341,7 +335,7 @@ The image is the starting asset. On the left, the local tool slices an eight-cel
   </tr>
 </table>
 
-See [creative workflows](docs/creative-workflows.md) for the commands and local demos. GitHub displays HTML source; download the repo and open the demos in a browser, or run a local server. The still images and full gallery continue below.
+See [creative workflows](docs/creative-workflows.md) for the commands and local demos. GitHub shows the HTML source. To try the demos, download the repo and open them in your browser or run a local server.
 
 <details>
 <summary><strong>Prompts and reusable tools</strong></summary>
@@ -371,7 +365,7 @@ gpt-image --model gpt-image-2.6-flare \
   --size 512x768 --quality medium -f brain-office.gif
 ```
 
-The sword tip drifts slightly, so it is an animation asset rather than a registered system cursor. Small lettering changes in the brain animation; the webpage uses real HTML for room names and descriptions. The local player supports pause, frame scrubbing, speed changes and download. It does not repair inconsistent generated frames.
+The sword tip drifts a little, so it works as an animation, not as a system cursor. Some small text changes between frames in the brain animation, so the webpage uses HTML for room names and descriptions. The local player shows the frames as generated. You can pause, scrub through frames, change speed and download the animation.
 
 </details>
 
@@ -379,7 +373,7 @@ The sword tip drifts slightly, so it is an animation asset rather than a registe
 
 ## ✨ Made with GPT Image 2.6
 
-We tried five ideas from X and Reddit with `gpt-image-2.6-flare` at `high` quality. Click an image for the original PNG, or open the prompts below to see the sources and our adaptations.
+We generated these images with `gpt-image-2.6-flare` at `high` quality, using five ideas from X and Reddit. Click an image for the original PNG. Expand the prompts below for sources and adaptations.
 
 <table>
   <tr>
@@ -411,7 +405,7 @@ We tried five ideas from X and Reddit with `gpt-image-2.6-flare` at `high` quali
   </tr>
 </table>
 
-A and B use [No. 31 · Ling Yuan's character sheet](skills/gpt-image/references/gallery-character-design.md), with the reference prompt credited to @MANISH1027512. Some source posts predate 2.6. We generated the images shown here.
+A and B use [No. 31 · Ling Yuan's character sheet](skills/gpt-image/references/gallery-character-design.md). Credit for the reference prompt goes to @MANISH1027512. Some of the original posts predate 2.6.
 
 <details>
 <summary><strong>Prompts, commands and notes</strong></summary>
@@ -471,7 +465,7 @@ gpt-image --model gpt-image-2.6-flare --moderation auto \
   -p "<EXACT PROMPT ABOVE>" --size 1024x1536 --quality high -f docs/infographics-field-guides/flatpack-dragon-26.png
 ```
 
-A few details missed the brief. B uses the company name as the character's name. D never shows the original button colour, so the dialogue carries the final joke. The [run record](docs/image-2.6-samples.md) covers these checks. You can also find the [shared room](skills/gpt-image/references/gallery-architecture-and-interior.md) and [night-market seek-and-find attempt](skills/gpt-image/references/gallery-illustration.md) in the Reference Gallery.
+In B, the character gets the company's name. In D, you never see the button's original colour, so the dialogue delivers the punchline. We noted both in the [run record](docs/image-2.6-samples.md). You can also find the [shared room](skills/gpt-image/references/gallery-architecture-and-interior.md) and [night-market seek-and-find attempt](skills/gpt-image/references/gallery-illustration.md) in the Reference Gallery.
 
 </details>
 
@@ -479,7 +473,7 @@ A few details missed the brief. B uses the company name as the character's name.
 
 ## ✨ Made with GPT Image 2.5
 
-These earlier samples use `gpt-image-2.5-sunburst` at `2048x2048`, `high`: a mechanical watch with numbered parts, and a multi-storey cafe district opened up to reveal its interiors.
+We generated these earlier images with `gpt-image-2.5-sunburst` (`2048x2048`, `high`). A shows a mechanical watch with numbered parts. B shows a cutaway of a multi-storey cafe district.
 
 <table>
   <tr>
@@ -503,7 +497,7 @@ These earlier samples use `gpt-image-2.5-sunburst` at `2048x2048`, `high`: a mec
 Create a premium technical exploded-view illustration of a fictional mechanical wristwatch called the Meridian 8, centered on a dark slate background with fine blueprint grid accents. Show the watch components separated vertically with precise spacing: sapphire crystal, dial, hands, chapter ring, movement plates, escapement, balance wheel, mainspring barrel, case, crown, and leather strap sections. Use realistic brushed steel, brass, ruby jewel accents, and deep navy dial details. Add crisp callouts and labels with the in-image text "Meridian 8", "Exploded Assembly", "42 mm Case", "25 Jewels", and "Power Reserve 72 h". Include numbered callouts "01" through "10" with short labels like "Balance Wheel", "Mainspring Barrel", and "Sapphire Crystal". The result should be highly detailed, technically believable, sharply rendered, and suitable for an industrial design plate with clean hierarchy, exact labeling, and refined material realism.
 ```
 
-B uses the reference from [No. 54](skills/gpt-image/references/gallery-isometric.md), keeping the overall street layout while reworking the interiors, floors and lighting. Reference attribution: EvoLinkAI · [Source](https://github.com/EvoLinkAI/awesome-gpt-image-2-prompts).
+For B, we used the reference image from [No. 54](skills/gpt-image/references/gallery-isometric.md), credited to EvoLinkAI ([Source](https://github.com/EvoLinkAI/awesome-gpt-image-2-prompts)). We kept the overall street layout and reworked the interiors, floors and lighting.
 
 <a href="docs/isometric/isometric-cafe.png"><img src="docs/isometric/isometric-cafe.png" width="320" alt="Original isometric cafe district used as the edit reference"/></a>
 
@@ -525,7 +519,7 @@ See the [sample record](docs/sunburst-samples.md) for settings, inputs and revie
 
 ## 🖼️ From reference image to result
 
-[@LunarXuan](https://github.com/LunarXuan) contributed **Get Prompt from Image**. Give a vision-capable agent a reference image, extract a prompt, then pass it to `gpt-image` or another generator. Below are the contributor's reference and generated result.
+[@LunarXuan](https://github.com/LunarXuan) contributed **Get Prompt from Image**. Ask a vision-capable agent to turn your reference image into a prompt, then give that prompt to `gpt-image` or another generator. Here's the contributor's reference image alongside the result.
 
 <table>
   <tr>
@@ -556,7 +550,7 @@ You can also specify what to borrow or what to fix:
 | Combine references | I’ll attach both images when generating. Use the palette from image 1 and the layout from image 2. |
 | Refine a prompt | Image 1 is the reference and image 2 is the result. The saucer was cropped. Revise only the sentence about framing. |
 
-By default, the skill returns Chinese and English positive prompts sized to the scene. It adds a separate negative prompt when the generator supports one and there is a specific error to prevent. [See the contributor’s side-by-side examples](https://github.com/LunarXuan/image-prompt-reverse/tree/main/gallery).
+By default, you get positive prompts in Chinese and English, with as much detail as the scene needs. The skill adds a separate negative prompt only if the generator supports it and there's a specific mistake to avoid. [See the contributor’s side-by-side examples](https://github.com/LunarXuan/image-prompt-reverse/tree/main/gallery).
 
 <details>
 <summary><strong>View the extracted prompt</strong></summary>
@@ -589,9 +583,9 @@ photorealistic, 3D render, flat vector style, pure cel shading, watercolor bleed
 
 ### Choose a model
 
-Name a model in your request or set `GPT_IMAGE_MODEL` in your shell. Your explicit choice wins. Without either, the CLI uses GPT Image 2.6 Flare through OpenAI. It never switches billing channels on failure.
+Set `GPT_IMAGE_MODEL` in your shell to choose a default. Naming a model in your request overrides it. If you do neither, the CLI uses GPT Image 2.6 Flare through OpenAI. It won't switch between OpenAI and OpenRouter if a request fails.
 
-With `OPENROUTER_API_KEY`, choose **Nano Banana 3**, **Seedream 5.5**, **FLUX 3.1 Image**, **Qwen Image 3 Pro** or **MiniMax H3 Image** for a single still from text. See [formats and options](skills/gpt-image/references/models.md#openrouter). Edits, masks and GIFs use direct GPT Image.
+With `OPENROUTER_API_KEY`, you can generate a single still image from text using **Nano Banana 3**, **Seedream 5.5**, **FLUX 3.1 Image**, **Qwen Image 3 Pro** or **MiniMax H3 Image**. See [formats and options](skills/gpt-image/references/models.md#openrouter). Edits, masks and GIFs use direct GPT Image.
 
 ```bash
 # Offline, no key needed
@@ -610,22 +604,24 @@ Remove `--dry-run` to make one paid request. Set a personal default with `export
 | `gpt-image-2.5-flare` / `gpt-image-2.5-sunburst` | Continue existing 2.5 workflows |
 | `gpt-image-2` | Retain Image 2 workflows |
 
-The direct OpenAI CLI generates and edits PNG, JPEG, WebP and GIF images. It defaults to `high` quality; use `low` for drafts. Models 2.5 and 2.6 also accept `xhigh` and `max`. On GPT Image 2.6, `--complexity` adjusts planning separately from quality. Use `gpt-image animate` to assemble a sprite sheet locally. See the [run record](docs/image-2.6-samples.md) for the 2.6 Flare generations and reference edits we tested.
+When you use OpenAI directly, `gpt-image` generates and edits PNG, JPEG, WebP and GIF images. Quality defaults to `high`. Try `low` for drafts. Models 2.5 and 2.6 also accept `xhigh` and `max`. On GPT Image 2.6, `--complexity` adjusts planning separately from quality. Use `gpt-image animate` to assemble a sprite sheet locally. See the [run record](docs/image-2.6-samples.md) for our 2.6 Flare generations and reference edits.
 
-For direct OpenAI edits, export the relevant PDF pages as PNG, WebP or JPG, then attach them with `-i`. See the [supported image-reference formats](https://developers.openai.com/api/reference/python/resources/images/methods/edit). Keep required text and edit constraints explicit.
+To edit a PDF page with OpenAI directly, export it as PNG, WebP or JPG and attach it with `-i`. In your prompt, spell out the exact text and what can change. See the [supported image-reference formats](https://developers.openai.com/api/reference/python/resources/images/methods/edit).
 
 #### Editable SVG
 
 <a href="docs/assets/lighthouse.svg"><img src="docs/assets/lighthouse.svg" width="142" alt="Editable lighthouse icon"/></a>
 
-[This example](docs/assets/lighthouse.svg) contains 15 vector paths. Generate a variation with the command below. The CLI supports SVG for a single text-to-image request on GPT Image 2.6. Omit references, masks and compression. The reference image and SVG author are billed separately. Usage goes to stderr and the output path stays on stdout.
+[This example](docs/assets/lighthouse.svg) has 15 vector paths. Try the command below to generate a variation.
+
+For SVG output, send a single text-to-image request to GPT Image 2.6 without input images, masks or compression. The reference image and the SVG author are billed separately.
 
 ```bash
 gpt-image --model gpt-image-2.6-flare --format svg --quality low --complexity low --moderation auto \
   -p 'Flat editable vector emblem depicting a small vermilion lighthouse with two cream stripes standing on three layered navy waves, a circular saffron sun behind it. Clean bold geometry, elegant negative space. Center on an ivory square. No text or lettering, no bitmap, shadows or gradients. Use simple closed paths and distinct fill colors.' -f lighthouse.svg
 ```
 
-The default SVG author is `gpt-6.1-sol`. Use `--svg-model auto` for projects without author selection. See [settings and run notes](skills/gpt-image/references/models.md#editable-svg).
+The default SVG author is `gpt-6.1-sol`. Use `--svg-model auto` if your project doesn't let you choose an SVG author. The CLI writes usage to stderr and the output path to stdout. See [settings and run notes](skills/gpt-image/references/models.md#editable-svg).
 
 #### Transparent icons
 
@@ -637,7 +633,7 @@ gpt-image --model gpt-image-2.6-flare \
   --quality medium --background transparent --format png -f leaf.png
 ```
 
-The [model notes](skills/gpt-image/references/models.md) list compatibility and tested settings. The [GPT Image 2.5 prompt templates](skills/gpt-image/references/templates-gpt-image-2.5.md) are available to try, but we have not validated their outputs locally. Gallery images retain their original model and source credits.
+The [model notes](skills/gpt-image/references/models.md) list compatibility and tested settings. We haven't checked the results of the [GPT Image 2.5 prompt templates](skills/gpt-image/references/templates-gpt-image-2.5.md) locally.
 
 After installing, copy a gallery prompt into `gpt-image --model <CHOSEN_MODEL> -p "…"`, or ask your agent to use it: *"Generate the Boston Spring poster from the skill gallery."*
 
@@ -647,7 +643,7 @@ After installing, copy a gallery prompt into `gpt-image --model <CHOSEN_MODEL> -
 gpt-image --model gpt-image-2.6-flare -p "a photorealistic convenience store at 10pm" --size 1k --quality high -f store.png
 ```
 
-Under the hood: `POST /v1/images/generations` with the explicitly selected model.
+Under the hood: `POST /v1/images/generations` with the selected model.
 
 ### Text + reference image → image (edit)
 
@@ -665,31 +661,21 @@ gpt-image --model gpt-image-2.6-sunburst -p "replace sky with aurora" \
   -i photo.jpg -m sky_mask.png -f aurora.png
 ```
 
-Under the hood: `POST /v1/images/edits` (multipart form). GPT Image 2, 2.5 and 2.6 models use this endpoint, with multiple `-i` inputs and an optional `-m` mask. Read results from `data[].b64_json` and omit `response_format`. See [model compatibility](skills/gpt-image/references/models.md).
+Under the hood: GPT Image 2, 2.5 and 2.6 use `POST /v1/images/edits` (multipart form). In the CLI, repeat `-i` for multiple images and add a mask with `-m`. If you call the API directly, omit `response_format` and read the result from `data[].b64_json`. See [model compatibility](skills/gpt-image/references/models.md).
 
 <a id="install"></a>
 
 ## 📥 Install
 
-Send this to your coding agent for a first install or an update:
+To install or update, send this to your coding agent:
 
 ```text
 Install or update GPT Image Skill for me: https://raw.githubusercontent.com/wuyoscar/GPT-Image2-Skill/main/docs/install.md
 ```
 
-The agent checks your current installation, uses the matching updater, and verifies
-the result. You can also follow the commands below yourself.
+Your agent checks what's installed, runs the right updater and verifies the result.
 
-Choose either skill or install both: `gpt-image` generates and edits images, while `get-prompt-from-image` extracts prompts from reference images.
-
-Check for an existing skill or CLI before installing. Preserve existing skill folders and API-key files. Use your runtime's skill list/status command when available, and ask before installing into a global or shared directory.
-
-```bash
-command -v gpt-image || true
-command -v uv >/dev/null && uv tool list | grep -E '^gpt-image-cli([[:space:]]|$)' || true
-test -n "${OPENAI_API_KEY:-}" && echo "OPENAI_API_KEY is already set (value hidden)"
-test -n "${OPENROUTER_API_KEY:-}" && echo "OPENROUTER_API_KEY is already set (value hidden)"
-```
+Installing by hand? Pick `gpt-image` to generate and edit images, `get-prompt-from-image` to extract prompts from reference images, or both.
 
 <details>
 <summary><strong>Claude Code</strong></summary>
@@ -706,14 +692,14 @@ To keep it updated, run `/plugin`, open **Marketplaces**, select **wuyoscar-skil
 <details>
 <summary><strong>Codex</strong></summary>
 
-Recent Codex versions install the native plugin:
+On recent versions of Codex, install the native plugin:
 
 ```bash
 codex plugin marketplace add wuyoscar/GPT-Image2-Skill --ref main
 codex plugin add gpt-image@wuyoscar-skills
 ```
 
-On an older Codex, install both skills with the `skills` installer, which records the source for later updates:
+On older versions of Codex, use the `skills` installer for both skills. It saves the source for future updates:
 
 ```bash
 npx --yes skills@latest add wuyoscar/GPT-Image2-Skill --skill gpt-image get-prompt-from-image --agent codex --copy
@@ -726,7 +712,7 @@ Restart Codex after installation so the new skills are loaded.
 <details>
 <summary><strong>Other agents (npx skills)</strong></summary>
 
-For runtimes supported by the cross-agent `skills` installer, select either skill or install both together from GitHub:
+If the `skills` installer supports your agent, install one or both skills from GitHub:
 
 ```bash
 # Change --agent to claude-code, codex, opencode, openclaw, or another supported runtime.
@@ -736,14 +722,14 @@ npx --yes skills@latest add wuyoscar/GPT-Image2-Skill \
   --agent codex --copy
 ```
 
-These examples intentionally avoid `--global`. Add `--global` only when you explicitly want this skill installed into that runtime's global/shared skills directory.
+Add `--global` only if you want to install into your agent's global or shared skills directory.
 
 </details>
 
 <details>
 <summary><strong>Manual agent-skill install</strong></summary>
 
-Set `AGENT_SKILLS_DIR` to the skills directory used by your agent runtime, then symlink one or both skill folders into it.
+Set `AGENT_SKILLS_DIR` to your agent's skills directory, then symlink one or both skill folders there.
 
 ```bash
 git clone https://github.com/wuyoscar/GPT-Image2-Skill.git
@@ -781,15 +767,17 @@ gpt-image --model gpt-image-2.6-flare -p "a cat astronaut"
 
 ### Update
 
-One command updates every installation it finds:
+Update all supported installations with one command:
 
 ```bash
 gpt-image update
 ```
 
-It looks for the Claude Code plugin, the Codex plugin, skills installed by `npx skills` (in the current project and globally) and the uv-installed CLI, then runs each one's own updater. Other plugins and skills, hand-copied folders and linked checkouts are left alone. Add `--dry-run` to see the commands first, or `--json` for agents. Start a new agent session afterwards.
+It finds this project's Claude Code and Codex plugins, `npx skills` installations in the current project and globally, and the CLI installed with uv. The command runs the matching updater for each installation. Hand-copied folders and linked checkouts are skipped.
 
-If `gpt-image` is not on your PATH, or is older than this command, run the latest version without installing it:
+Use `--dry-run` to preview the commands or `--json` for agents. Start a new agent session after updating.
+
+If `gpt-image` isn't on your PATH or your version predates `update`, run the latest version without installing it:
 
 ```bash
 uvx --refresh --from git+https://github.com/wuyoscar/GPT-Image2-Skill gpt-image update
@@ -811,7 +799,9 @@ See [install and update](docs/install-update.md) for scope, setup and official s
 
 </details>
 
-> **API keys** · OpenAI uses `OPENAI_API_KEY`. OpenRouter uses `OPENROUTER_API_KEY`. Only the selected key is required. Keys resolve from the process environment, then `.env`, then `~/.env`. An explicitly empty environment value blocks file fallback. Codex users can also request the host’s built-in image tool.
+> **API keys** · Use `OPENAI_API_KEY` for OpenAI or `OPENROUTER_API_KEY` for OpenRouter. You only need the key for the provider you choose. The CLI checks the process environment first, then `.env`, then `~/.env`. If you set the variable to an empty string, it won't look in either file.
+>
+> In Codex, you can also ask for the host's built-in image tool.
 
 <a id="cli-reference"></a>
 
@@ -847,17 +837,17 @@ See [install and update](docs/install-update.md) for scope, setup and official s
 
 ### Budget / quality guide
 
-Use `--quality` to manage the generation budget.
+Use `--quality` to control how much you spend. The CLI defaults to `high`.
 
-- `low` = cheap draft / collect / many variants
-- `medium` = normal exploration / style probing
-- `high` = final posters, Chinese text, diagrams, paper figures, banners
+- `low` for inexpensive drafts and large batches of variations
+- `medium` for exploring ideas and trying different styles
+- `high` for final posters, Chinese text, diagrams, paper figures and banners
 
-If you are generating dozens of candidates, start at `low` and only rerun finalists at `high`. On 2.5, compare `xhigh` / `max` for detail-critical assets. Agree on additional outputs and costs before comparing settings.
+If you're generating dozens of images, start at `low` and rerun your favourites at `high`. On 2.5, try `xhigh` and `max` when fine details matter.
 
 ### From gallery prompt → CLI / SDK
 
-Each entry includes a prompt and metadata (`"size"` · `"quality"` · source). Use the shared CLI/SDK pattern below. This example uses `"portrait"` and `"high"`:
+Each gallery entry includes a prompt, `"size"`, `"quality"` and a source. The CLI and SDK examples below use `"portrait"` and `"high"`:
 
 ```bash
 # CLI
@@ -876,7 +866,7 @@ result = client.images.generate(
 )
 ```
 
-For reference-based edits, add `-i ref.png` (repeatable) and optionally `-m mask.png` on the CLI, or call `client.images.edit(...)` with `image=[open(p, "rb") for p in refs]`. Shared output options stay the same. `--moderation` applies to generation; edit calls omit it.
+For edits, pass `-i ref.png` once per reference image and add `-m mask.png` if you need a mask. In the SDK, call `client.images.edit(...)` with `image=[open(p, "rb") for p in refs]`. The other output options stay the same. Only generation calls use `--moderation`.
 
 Exit codes are `0` for success, `1` for service errors or refusals and `2` for invalid options or a missing key.
 
@@ -886,25 +876,27 @@ Exit codes are `0` for success, `1` for service errors or refusals and `2` for i
 
 ## 📚 Guides and reading
 
-> [!CAUTION]
-> Use generated images as references, workflow sketches or style targets for research figures. Prepare and verify the final figure separately before including it in a paper; directly publishing a raw generation can mislead readers.
+> [!TIP]
+> For research figures, try using generated images as references, workflow sketches or style guides. Prepare the final figure separately and check it before it goes into your paper.
 
-For editable paper figures, [code2fig](https://github.com/wuyoscar/code2fig) offers two agent skills. Reconstruct a figure from a PDF, or draw a new one with 36 standalone Python templates.
+Need an editable figure? [code2fig](https://github.com/wuyoscar/code2fig) has two agent skills. Reconstruct a figure from a PDF or draw a new one with 36 standalone Python templates.
 
 ### 📖 Prompting fundamentals
 
 <details>
 <summary><strong>Show prompting notes</strong></summary>
 
-These notes draw on the [Image 2 Cookbook](skills/gpt-image/references/openai-cookbook.md). The [2.5 reference index](skills/gpt-image/references/openai-image-2.5.md) links to official guidance by task, with migration notes in a separate file. For any model, choose a gallery example when you want to borrow a style. Use a detailed prompt directly when it already describes the look. Check [model notes](skills/gpt-image/references/models.md) for API parameters. Community templates keep their own source credits.
+With any model, start from a gallery example if you like its style. If your prompt already describes the look you want, use it as is.
 
-1. **Structure, then goal.** Use a consistent order: `background/scene → subject → key details → constraints`, and **state the intended use** (ad, UI mock, infographic) so the model picks the right mode and polish level.
-2. **Any format works; consistency matters more.** Minimal prompts, descriptive paragraphs, JSON-style structures, instruction-style prompts, and tag-based prompts all work. For production, choose a format you can easily read and maintain.
-3. **Specificity + quality cues.** Be concrete about materials, shapes, textures, and medium (photo, watercolor, 3D render). Add targeted levers only when they matter: *film grain*, *textured brushstrokes*, *macro detail*. For photorealism, say *"photorealistic"* directly; *"real photograph"*, *"taken on a real camera"*, and *"iPhone photo"* also help.
-4. **Quote the exact text.** Put required slogans, prices and labels in straight quotes. Copy the wording verbatim.
+1. **Describe the scene and the goal.** Try this order: `background/scene → subject → key details → constraints`. **Say what you're making** (an ad, a UI mock or an infographic) so the model can match the style and level of finish.
+2. **Pick a format you can maintain.** Short prompts, descriptive paragraphs, JSON-style structures, instructions and tags all work. For production, stick to one you find easy to read and update.
+3. **Describe what you want to see.** Name the materials, shapes, textures and medium (photo, watercolor, 3D render). Mention *film grain*, *textured brushstrokes* or *macro detail* when you want those effects. For photorealism, try *"photorealistic"*, *"real photograph"*, *"taken on a real camera"* or *"iPhone photo"*.
+4. **Quote the exact text.** Put slogans, prices and labels in straight quotes, exactly as they should appear.
 5. **Choose aspect ratio early.** Decide 1:1 / 3:4 / 4:3 / 9:16 / 16:9 / 3:1 before writing the prompt. Keep the prompt's aspect ratio consistent with `--size`.
 6. **One hero, supporting cast.** Complex scenes work best when one subject is clearly primary and the rest is framed as supporting detail.
-7. **Evaluate quality against the actual task.** For 2.5 text, diagrams and multi-panel layouts, compare approved settings against legibility and layout requirements; `high` remains the CLI default. Judge each setting by the resulting text and layout.
+7. **Check the text and layout.** When comparing 2.5 settings for text, diagrams or multi-panel layouts, check that the text is readable and the layout matches your prompt.
+
+These tips draw on the [Image 2 Cookbook](skills/gpt-image/references/openai-cookbook.md). The [2.5 reference index](skills/gpt-image/references/openai-image-2.5.md) groups official guides by task, with migration notes in a separate file. Check [model notes](skills/gpt-image/references/models.md) for API parameters.
 
 | What you need | Reference |
 |---|---|
@@ -921,7 +913,7 @@ These notes draw on the [Image 2 Cookbook](skills/gpt-image/references/openai-co
 
 ### 📚 GPT Image 2.5: understand the workflow
 
-English-language official sources and established publications first, developer guides next; Chinese-language reading supplements them. Read these links when useful. OpenAI's documentation is the reference for API details.
+Start with the official sources and established publications, then move on to the developer guides. For API details, go straight to OpenAI's documentation.
 
 #### 🌐 English-first · 8 sources
 
@@ -943,17 +935,17 @@ English-language official sources and established publications first, developer 
 | 🧪 **9 · 人人都是产品经理** | [Reader-supplied article](https://www.woshipm.com/ai/6461898.html) † | Supplied as a 2 vs 2.5 hands-on comparison; content remains unverified. |
 | 🗞️ **10 · 軟體玩家** | [Feature roundup by 阿正老師](https://pcrookie.com/chatgpt-images-2-5-intro-2026/) | A feature roundup based on official announcements and media reports. |
 
-*Source-access status, checked 2026-09-09: † Full text pending for The Verge and 人人都是产品经理. ‡ Indexed content only for OrcaRouter.*
+*Checked 2026-09-09. † We hadn't yet reviewed the full text of The Verge or 人人都是产品经理. ‡ For OrcaRouter, we'd only seen indexed content.*
 
-**Using ChatGPT sketches with the CLI:** Sketch, Templates and Comments operate inside ChatGPT. Export a sketch as an image and attach it with `-i`. For task-specific local notes, choose one slice from the [optional 2.5 reference index](skills/gpt-image/references/openai-image-2.5.md).
+**Using ChatGPT sketches with the CLI:** Sketch, Templates and Comments operate inside ChatGPT. Export a sketch as an image and attach it with `-i`. Find notes for your task in the [optional 2.5 reference index](skills/gpt-image/references/openai-image-2.5.md).
 
 <a id="gallery-index"></a>
 
 ## 🎨 Gallery
 
-> Open a category to view its images and prompts. The complete 191-prompt collection is indexed in [`gallery.md`](skills/gpt-image/references/gallery.md), with full entries in the linked `gallery-*.md` files.
+> Open a category to browse its images and prompts. [`gallery.md`](skills/gpt-image/references/gallery.md) lists all 191 prompts and links to the full entries in `gallery-*.md`.
 >
-> **Source labels.** `Curated` means a repo-curated or substantially reworked prompt/image; outside-source items keep visible author/source links.
+> **Source labels.** `Curated` marks prompts and images we've selected for this repo or substantially reworked. Entries from elsewhere link to the original authors and sources. Gallery images keep their original model and source credits, and community templates keep theirs.
 
 <table>
   <tr>
