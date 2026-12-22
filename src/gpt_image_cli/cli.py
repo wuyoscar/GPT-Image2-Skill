@@ -51,10 +51,12 @@ from __future__ import annotations
 
 import argparse
 import base64
+import http.client
 import json
 import os
 import re
 import sys
+import tempfile
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -385,29 +387,46 @@ def call_edit(client: OpenAI, args: argparse.Namespace) -> Any:
             mask_handle.close()
 
 
+def _response_bytes(item: Any, index: int) -> bytes:
+    b64 = getattr(item, "b64_json", None)
+    url = getattr(item, "url", None)
+    if b64:
+        try:
+            raw = base64.b64decode("".join(b64.split()), validate=True)
+        except ValueError as exc:
+            raise ValueError(f"response item {index} has invalid base64") from exc
+    elif url:
+        try:
+            with urllib.request.urlopen(url, timeout=300) as response:  # noqa: S310
+                raw = response.read()
+        except (OSError, http.client.HTTPException, ValueError) as exc:
+            # Download URLs may include signed query parameters.
+            raise ValueError(f"could not download response item {index} ({type(exc).__name__})") from exc
+    else:
+        raise ValueError(f"response item {index} has neither b64_json nor url")
+    if not raw:
+        raise ValueError(f"response item {index} is empty")
+    return raw
+
+
 def write_outputs(data: list[Any], out_path: Path, n: int) -> list[Path]:
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    written: list[Path] = []
-    for i, item in enumerate(data):
-        b64 = getattr(item, "b64_json", None)
-        url = getattr(item, "url", None)
-        if b64:
-            raw = base64.b64decode(b64)
-        elif url:
-            with urllib.request.urlopen(url, timeout=300) as r:  # noqa: S310 — OpenAI-owned host
-                raw = r.read()
-        else:
-            print(f"error: response item {i} has neither b64_json nor url", file=sys.stderr)
-            sys.exit(1)
+    targets = [
+        out_path if n == 1 else out_path.with_name(f"{out_path.stem}_{i}{out_path.suffix}")
+        for i in range(len(data))
+    ]
+    if n == 1 and len(data) > 1:
+        raise ValueError("received multiple images for a single output path")
 
-        if n == 1:
-            target = out_path
-        else:
-            stem = out_path.with_suffix("")
-            target = stem.parent / f"{stem.name}_{i}{out_path.suffix}"
-        target.write_bytes(raw)
-        written.append(target)
-    return written
+    # Stage on the destination filesystem. A bad later response must not
+    # destroy earlier outputs, nor require keeping all decoded images in RAM.
+    with tempfile.TemporaryDirectory(dir=out_path.parent) as directory:
+        staged = [Path(directory) / str(i) for i in range(len(data))]
+        for i, (item, path) in enumerate(zip(data, staged)):
+            path.write_bytes(_response_bytes(item, i))
+        for path, target in zip(staged, targets):
+            path.replace(target)
+    return targets
 
 
 def _usage_dict(value: Any) -> dict[str, Any] | None:
@@ -502,7 +521,12 @@ def main() -> int:
         print("error: no image data in OpenAI response", file=sys.stderr)
         return 1
 
-    for p in write_outputs(data, out_path, args.n):
+    try:
+        paths = write_outputs(data, out_path, args.n)
+    except (ValueError, OSError) as exc:
+        print(f"error: saving OpenAI images: {exc}", file=sys.stderr)
+        return 1
+    for p in paths:
         print(p)
     report_usage(result)
     return 0
