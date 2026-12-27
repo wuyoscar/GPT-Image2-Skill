@@ -1,6 +1,6 @@
 {
   "name": "gpt-image",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Browse style references, generate images with GPT Image or OpenRouter, edit with GPT Image and animate sprite sheets locally.",
   "author": {
     "name": "wuyoscar",

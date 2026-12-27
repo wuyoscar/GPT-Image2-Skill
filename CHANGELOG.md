@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.0 — 2026-12-28
+
+- Add `gpt-image update` ([#40](https://github.com/wuyoscar/GPT-Image2-Skill/pull/40)). It finds the Claude Code plugin, Codex plugin, `npx skills` and uv installs of this project and updates each with its own updater. Preview with `--dry-run`, or use `--json` for agents. The install docs are now organized by agent.
+- Extend `get-prompt-from-image` ([#37](https://github.com/wuyoscar/GPT-Image2-Skill/pull/37) by @LunarXuan): borrow only the style or composition of a reference, give several references different roles, or revise just the part of a prompt that caused a mismatch.
+- Fix direct OpenAI batches with a bad image ([#45](https://github.com/wuyoscar/GPT-Image2-Skill/pull/45)). Every image is now decoded or downloaded before any file is written. Malformed or empty data and failed downloads exit with an error and leave existing files unchanged; previously they could replace earlier outputs or save an empty file as a success. Thanks to @mpfaffenberger for reporting [#43](https://github.com/wuyoscar/GPT-Image2-Skill/issues/43) with an offline reproduction and for proposing a fix in [#44](https://github.com/wuyoscar/GPT-Image2-Skill/pull/44).
+- Rewrite the English and Chinese READMEs in plainer language ([#41](https://github.com/wuyoscar/GPT-Image2-Skill/pull/41)) and link code2fig from the research figure guides ([#39](https://github.com/wuyoscar/GPT-Image2-Skill/pull/39)).
+- Skip the CLI checks for changes that only touch Markdown or `docs/` ([#42](https://github.com/wuyoscar/GPT-Image2-Skill/pull/42)).
+
 ## v0.4.0 — 2026-12-13
 
 - Let the agent borrow a gallery style for a new subject on any supported model. The 31 categories now include 191 examples, up from 171. The two mixed-media examples use the built-in Codex tool. See the [December run notes](docs/december-samples.md) for the other 18 prompts and their results.
