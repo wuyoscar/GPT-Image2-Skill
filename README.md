@@ -40,7 +40,7 @@
   </tr>
   <tr>
     <td>Last update</td>
-    <td><strong>2026-12-13</strong></td>
+    <td><strong>2026-12-28</strong></td>
   </tr>
   <tr>
     <td>Docs</td>

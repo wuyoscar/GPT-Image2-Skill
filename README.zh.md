@@ -40,7 +40,7 @@
   </tr>
   <tr>
     <td>最后更新</td>
-    <td><strong>2026-12-13</strong></td>
+    <td><strong>2026-12-28</strong></td>
   </tr>
   <tr>
     <td>文档</td>
