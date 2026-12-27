@@ -57,6 +57,7 @@ import re
 import sys
 import urllib.request
 from datetime import datetime
+from http.client import HTTPException
 from pathlib import Path
 from typing import Any
 
@@ -385,21 +386,42 @@ def call_edit(client: OpenAI, args: argparse.Namespace) -> Any:
             mask_handle.close()
 
 
-def write_outputs(data: list[Any], out_path: Path, n: int) -> list[Path]:
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    written: list[Path] = []
-    for i, item in enumerate(data):
-        b64 = getattr(item, "b64_json", None)
-        url = getattr(item, "url", None)
-        if b64:
-            raw = base64.b64decode(b64)
-        elif url:
+def _image_bytes(item: Any) -> bytes:
+    """Decode or download one response item; raise ValueError if it holds no usable data."""
+    b64 = getattr(item, "b64_json", None)
+    url = getattr(item, "url", None)
+    if b64:
+        try:
+            raw = base64.b64decode(b64, validate=True)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("invalid base64 image data") from exc
+    elif url:
+        try:
             with urllib.request.urlopen(url, timeout=300) as r:  # noqa: S310 — OpenAI-owned host
                 raw = r.read()
-        else:
-            print(f"error: response item {i} has neither b64_json nor url", file=sys.stderr)
+        except (OSError, HTTPException, ValueError) as exc:
+            # The URL may be signed, so report only the error type.
+            raise ValueError(f"image download failed ({type(exc).__name__})") from exc
+    else:
+        raise ValueError("neither b64_json nor url")
+    if not raw:
+        raise ValueError("empty image data")
+    return raw
+
+
+def write_outputs(data: list[Any], out_path: Path, n: int) -> list[Path]:
+    # Retrieve the whole batch before writing, so a bad item never replaces existing files.
+    images: list[bytes] = []
+    for i, item in enumerate(data):
+        try:
+            images.append(_image_bytes(item))
+        except ValueError as exc:
+            print(f"error: response item {i}: {exc}; no files written", file=sys.stderr)
             sys.exit(1)
 
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    for i, raw in enumerate(images):
         if n == 1:
             target = out_path
         else:
