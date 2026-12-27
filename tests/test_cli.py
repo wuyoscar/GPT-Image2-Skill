@@ -1,6 +1,7 @@
 """Offline CLI contracts using the real OpenAI SDK and an in-process transport."""
 import base64
 import contextlib
+from http.client import IncompleteRead
 import io
 from itertools import product
 import json
@@ -11,6 +12,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import URLError
 
 import openai
 from openai import OpenAI
@@ -290,6 +292,44 @@ class CliTests(unittest.TestCase):
         self.assertEqual(path.read_bytes(), svg)
         self.assertIn('output 824 image tok', stderr.getvalue())
         self.assertIn('svg author: gpt-6.1-sol input 2236 tok, output 1595 tok', stderr.getvalue())
+
+    def test_bad_batch_item_keeps_existing_files(self):
+        good = {'b64_json': base64.b64encode(PNG).decode()}
+        url = 'https://images.invalid/a.png?sig=secret'
+        cases = [
+            ('invalid base64', {'b64_json': '!!!!'}, None),
+            ('invalid base64', {'b64_json': 'abc'}, None),
+            ('neither b64_json nor url', {}, None),
+            ('neither b64_json nor url', {'b64_json': ''}, None),
+            ('download failed (URLError)', {'url': url}, URLError('offline')),
+            ('download failed (IncompleteRead)', {'url': url}, IncompleteRead(b'part')),
+            ('empty image data', {'url': url}, [io.BytesIO(b'')]),
+        ]
+        path = self.folder / 'batch.png'
+        first, second = self.folder / 'batch_0.png', self.folder / 'batch_1.png'
+        for message, bad, download in cases:
+            def respond(request, bad=bad):
+                return httpx.Response(200, request=request, json={'created': 0, 'data': [good, bad]})
+
+            client = OpenAI(api_key='offline-test-not-a-real-key', max_retries=0,
+                            http_client=httpx.Client(transport=httpx.MockTransport(respond)))
+            self.addCleanup(client.close)
+            first.write_bytes(b'previous')
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with self.subTest(message=message, bad=bad), \
+                 patch.object(sys, 'argv', ['gpt-image', '-p', 'Offline test', '-n', '2', '-f', str(path)]), \
+                 patch.object(cli, '_load_env_chain'), patch.dict(os.environ, {'OPENAI_API_KEY': 'offline-test'}), \
+                 patch.object(cli, 'OpenAI', return_value=client), \
+                 patch.object(cli.urllib.request, 'urlopen', side_effect=download), \
+                 contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                with self.assertRaises(SystemExit) as raised:
+                    cli.main()
+                self.assertEqual(raised.exception.code, 1)
+                self.assertIn(message, stderr.getvalue())
+                self.assertNotIn('secret', stderr.getvalue())
+                self.assertEqual(stdout.getvalue(), '')
+                self.assertEqual(first.read_bytes(), b'previous')
+                self.assertFalse(second.exists())
 
     def test_missing_edit_file_no_request(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as raised:
